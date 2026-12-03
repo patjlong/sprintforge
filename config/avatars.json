@@ -1,0 +1,62 @@
+{
+  "avatars": [
+    {
+      "id": "duke-dog",
+      "name": "Duke Dog",
+      "kind": "preset",
+      "render": "puppet",
+      "image": "config/avatars/duke-dog.jpg",
+      "voice": "am_onyx",
+      "speed": 0.95,
+      "pitch": 0.86,
+      "description": "Mascot preset in purple and gold with a deep, gravelly voice. Image made with Codex; no official logo. Talks with a cut-out jaw that moves with the voice (controller/make_puppet_avatar.py), because Wav2Lip does not open a dog's mouth.",
+      "status": "ready"
+    },
+    {
+      "id": "duke-dog-pixel",
+      "name": "Duke Dog (pixel)",
+      "kind": "preset",
+      "render": "pixel",
+      "image": "config/avatars/duke-dog-pixel/preview.png",
+      "pixel_dir": "config/avatars/duke-dog-pixel",
+      "pixel_style": "gb",
+      "pixel_build": "controller/make_pixel_avatar.py --template dog --style gb --avatar-id duke-dog-pixel --out config/avatars/duke-dog-pixel (tiny style: --style tiny --out config/avatars/duke-dog-pixel/tiny)",
+      "voice": "am_onyx",
+      "speed": 0.95,
+      "pitch": 0.86,
+      "description": "An original pixel-art Duke Dog: a gray bulldog in a purple cape, a purple and gold crown and a studded collar. Drawn from templates, not traced from any image, and it plays preset moves the local model picks.",
+      "status": "ready"
+    },
+    {
+      "id": "shadow",
+      "name": "Guest examiner",
+      "kind": "preset",
+      "render": "static",
+      "image": "config/avatars/shadow.svg",
+      "cutout": true,
+      "voice": "af_heart",
+      "speed": 1.0,
+      "pitch": 1.0,
+      "description": "Generic silhouette with a woman's voice, for professors who have not made an avatar yet.",
+      "status": "ready"
+    },
+    {
+      "id": "prof_duke",
+      "label": "Professor Duke",
+      "name": "Professor Duke",
+      "kind": "preset",
+      "render": "lipsync",
+      "backend_avatar_id": "prof_duke_mt",
+      "image": "config/avatars/prof_duke.jpg",
+      "voice": "am_michael",
+      "voice_kokoro": "am_michael",
+      "voice_qwen": "aiden",
+      "speed": 1.0,
+      "pitch": 1.0,
+      "disclosure": "AI-generated persona, not a real person",
+      "synthetic": true,
+      "description": "A synthetic, non-real human version of Duke Dog: a fictional professor in a purple suit and gold tie, made for realistic lip sync. Bank lines play as pre-rendered MuseTalk clips and live follow-ups use Wav2Lip on the same idle loop. Labeled AI-generated on screen. The default examiner on the Ubuntu box.",
+      "status": "ready"
+    }
+  ]
+}

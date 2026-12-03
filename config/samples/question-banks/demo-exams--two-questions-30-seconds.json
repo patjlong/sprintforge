@@ -1,0 +1,43 @@
+{
+  "id": "demo-exams--two-questions-30-seconds",
+  "title": "30 second exam: 2 questions, no follow-ups (a quick take on camera)",
+  "mode": "oral_exam",
+  "sample": true,
+  "notes": "Invented, very easy questions for demos and recordings. Each one has one obvious answer, so anybody can answer out loud in a few seconds. Change or replace them in Question banks.",
+  "follow_up_policy": "none",
+  "max_follow_ups": 0,
+  "opening": "Hi. Just a couple of quick questions.",
+  "closing": "That is all. Thank you.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Colors",
+      "text": "What color is grass?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Green"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q2",
+      "topic": "Multiplication",
+      "text": "What is 2 times 2?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "4 | four"
+      ],
+      "difficulty": "intro"
+    }
+  ]
+}

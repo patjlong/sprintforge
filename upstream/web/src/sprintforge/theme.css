@@ -1,0 +1,277 @@
+/* SprintForge theme tokens (light and dark) and shared classes (sf-card, sf-btn, sf-input, sf-badge, sf-rise).
+ * Imported once, by SprintForgeShell.vue.
+ *
+ * SprintForge interviewer, restyled 2026-09-29 after JMU's College of Business Learning Complex (Hartman
+ * Hall and Zane Showker Hall): limestone surfaces, bluestone grays, brick used only for errors, JMU purple
+ * and gold as accents. Two themes. Light is the default; dark is flat. No gradients, no glows, no blur.
+ *
+ * Fonts are local stacks only, so the page runs air-gapped and makes no outside requests.
+ * Display serif: Palatino descends from Zapf's study of Renaissance inscriptional capitals, which is the
+ * register of lettering cut into a building. It ships everywhere this app runs: Iowan Old Style on macOS,
+ * Palatino Linotype and Book Antiqua on Windows, and on Ubuntu the metric-compatible URW clone P052
+ * (fonts-urw-base35, installed with Ghostscript) or TeX Gyre Pagella. Georgia, Cambria, DejaVu Serif and
+ * Liberation Serif catch anything else.
+ *
+ * Contrast is computed by a script, not guessed: primary text 12:1 or more, secondary and muted text 7:1
+ * or more in both themes. Gold fails as text on limestone, so in the light theme gold is only a fill, a
+ * rule or a border, always with dark text on it. Every color in the components comes from a token here. */
+
+/* brand */
+:root {
+  --sf-purple: #450084;          /* JMU purple */
+  --sf-gold: #cbb677;            /* JMU gold */
+  --sf-ink-on-gold: #1d1b18;
+  --sf-ink-on-purple: #ffffff;
+  --sf-band: #450084;            /* the header band, both themes */
+  --sf-band-text: #ffffff;
+  --sf-band-text-2: #dacce6;
+  --sf-band-line: #b599ce;
+  --sf-band-hover: #56169a;
+  --sf-band-ok: #a3dcb9;
+  --sf-band-bad: #f4ab96;
+  --sf-band-idle: #c3b7d3;
+  --sf-scrim: rgba(21, 20, 24, 0.28); /* behind a modal form (the box's tester Feedback form) */
+
+  --sf-font-display: Georgia, "Times New Roman", serif;
+  --sf-font: Arial, Helvetica, "Liberation Sans", sans-serif;
+
+  /* type: a 1.25 scale from a 16 px body */
+  --sf-fs-label: 12px;
+  --sf-fs-sm: 13.5px;
+  --sf-fs-ui: 14.5px;
+  --sf-fs-body: 16px;
+  --sf-fs-lead: 17px;
+  --sf-fs-h3: 18px;
+  --sf-fs-h2: 23px;
+  --sf-fs-h1: clamp(28px, 1.6vw + 20px, 36px);
+  --sf-fs-quote: 20px;
+
+  /* coursing: every gap and pad is a multiple of the 8 px course, 4 px for half courses */
+  --sf-space-2xs: 4px;
+  --sf-space-xs: 8px;
+  --sf-space-sm: 12px;
+  --sf-space-md: 16px;
+  --sf-space-lg: 24px;
+  --sf-space-xl: 32px;
+  --sf-space-2xl: 48px;
+  --sf-space-3xl: 64px;
+
+  --sf-radius: 3px;              /* restrained corner radius */
+  --sf-radius-sm: 2px;
+  --sf-rule: 1px;
+  --sf-rule-heavy: 3px;
+
+  --sf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --sf-dur-fast: 120ms;
+  --sf-dur: 180ms;
+  --sf-dur-slow: 260ms;
+
+  --sf-z-raised: 10;
+  --sf-z-sticky: 200;
+}
+
+/* Light: university web palette with white content surfaces. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sf-ground: #f5f5f5;          /* page */
+  --sf-surface: #ffffff;         /* content panels */
+  --sf-surface-2: #f4efe1;       /* supporting surfaces */
+  --sf-field: #ffffff;           /* inputs */
+  --sf-stage: #f4efe1;           /* avatar panels */
+  --sf-select: #dacce6;          /* selected row, faint purple */
+  --sf-turn-avatar: #dacce6;
+  --sf-note-bg: #f4efe1;         /* placeholder tint, faint gold */
+  --sf-track: #dacce6;
+  --sf-line: #d6d6d6;            /* hairline rules */
+  --sf-line-strong: #767676;     /* accessible input and button boundaries */
+  --sf-text: #333333;            /* charcoal */
+  --sf-text-2: #450084;
+  --sf-text-3: #3c3c3c;
+  --sf-accent: #450084;          /* primary buttons, active tabs, selection */
+  --sf-accent-hover: #34006a;
+  --sf-accent-ink: #ffffff;
+  --sf-accent-text: #450084;
+  --sf-focus: #450084;
+  --sf-speaking: #450084;        /* avatar frame ring while it speaks */
+  --sf-note: #574510;            /* placeholder notes: dark bronze from the gold */
+  --sf-note-line: #8c7631;
+  --sf-brick: #7c2f1f;           /* errors only */
+  --sf-ok: #245a3c;
+  --sf-rec-bg: #cbb677;          /* hold-to-answer while recording */
+  --sf-rec-ink: #1d1b18;
+  --sf-shadow: 0 1px 0 rgba(58, 48, 34, 0.07), 0 2px 6px rgba(58, 48, 34, 0.04);
+}
+
+/* dark: flat charcoal and bluestone, no gradients, glows or vignettes */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sf-ground: #151418;
+  --sf-surface: #1d1b20;
+  --sf-surface-2: #262329;
+  --sf-field: #19171c;
+  --sf-stage: #232026;
+  --sf-select: #2b2434;
+  --sf-turn-avatar: #272130;
+  --sf-note-bg: #29251b;
+  --sf-track: #3a3640;
+  --sf-line: #36323b;
+  --sf-line-strong: #7b7582;
+  --sf-text: #f1ede5;
+  --sf-text-2: #d9d3c9;
+  --sf-text-3: #c0b9ae;
+  --sf-accent: #cbb677;
+  --sf-accent-hover: #d9c894;
+  --sf-accent-ink: #1d1b18;
+  --sf-accent-text: #d6c38a;
+  --sf-focus: #cbb677;
+  --sf-speaking: #9a79c2;
+  --sf-note: #d6c38a;
+  --sf-note-line: #a8955c;
+  --sf-brick: #eba58f;
+  --sf-ok: #93cfa9;
+  --sf-rec-bg: #450084;
+  --sf-rec-ink: #faf7f0;
+  --sf-shadow: none;             /* elevation by lightness, never a glow */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow-x: clip; }
+body {
+  background: var(--sf-ground);
+  color: var(--sf-text);
+  font-family: var(--sf-font);
+  font-size: var(--sf-fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#app { min-height: 100%; }
+::selection { background: var(--sf-gold); color: var(--sf-ink-on-gold); }
+
+/* University-style serif heading hierarchy. */
+h1, h2, h3 {
+  font-family: var(--sf-font-display);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--sf-accent-text);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+h1 { font-size: var(--sf-fs-h1); line-height: 1.15; }
+h2 { font-size: var(--sf-fs-h2); line-height: 1.2; }
+h3 { font-size: var(--sf-fs-h3); line-height: 1.3; font-weight: 700; }
+
+/* a stone block: flat fill, crisp hairline, small radius */
+.sf-card {
+  background: var(--sf-surface);
+  border: var(--sf-rule) solid var(--sf-line);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+}
+.sf-eyebrow {
+  margin: 0 0 var(--sf-space-xs);
+  color: var(--sf-accent-text);
+  font-family: var(--sf-font);
+  font-size: var(--sf-fs-label);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sf-muted { color: var(--sf-text-3); }
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-xs);
+  min-height: 40px;
+  padding: 0 var(--sf-space-md);
+  border: var(--sf-rule) solid var(--sf-line-strong);
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface);
+  color: var(--sf-text);
+  font: inherit;
+  font-size: var(--sf-fs-ui);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--sf-dur-fast) var(--sf-ease-out), border-color var(--sf-dur-fast) var(--sf-ease-out),
+    color var(--sf-dur-fast) var(--sf-ease-out), transform 100ms var(--sf-ease-out);
+}
+.sf-btn:hover:not(:disabled) { background: var(--sf-surface-2); border-color: var(--sf-text-3); }
+.sf-btn:active:not(:disabled) { transform: translateY(1px); }
+/* disabled reads as unavailable without washing text out: a flat well, muted text still at 7:1 */
+.sf-btn:disabled, .sf-btn.primary:disabled, .sf-btn.danger:disabled { background: var(--sf-surface-2); border-color: var(--sf-line); color: var(--sf-text-3); cursor: not-allowed; }
+.sf-btn.primary { background: var(--sf-accent); border-color: var(--sf-accent); color: var(--sf-accent-ink); }
+.sf-btn.primary:hover:not(:disabled) { background: var(--sf-accent-hover); border-color: var(--sf-accent-hover); }
+.sf-btn.danger { color: var(--sf-brick); border-color: var(--sf-brick); }
+.sf-btn.danger:hover:not(:disabled) { background: var(--sf-brick); border-color: var(--sf-brick); color: var(--sf-surface); }
+.sf-btn.small { min-height: 32px; padding: 0 var(--sf-space-sm); font-size: var(--sf-fs-sm); }
+
+.sf-field { display: grid; gap: var(--sf-space-xs); min-width: 0; }
+.sf-field > span { color: var(--sf-text-2); font-size: var(--sf-fs-sm); font-weight: 600; letter-spacing: 0.01em; }
+.sf-input, .sf-select, .sf-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: var(--sf-space-xs) var(--sf-space-sm);
+  border: var(--sf-rule) solid var(--sf-line-strong);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-field);
+  color: var(--sf-text);
+  font: inherit;
+  font-size: var(--sf-fs-ui);
+  transition: border-color var(--sf-dur-fast) var(--sf-ease-out);
+}
+.sf-input::placeholder, .sf-textarea::placeholder { color: var(--sf-text-3); opacity: 1; }
+.sf-textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+.sf-input:hover, .sf-select:hover, .sf-textarea:hover { border-color: var(--sf-text-3); }
+.sf-input:focus, .sf-select:focus, .sf-textarea:focus { outline: 2px solid var(--sf-focus); outline-offset: 1px; border-color: var(--sf-focus); }
+
+.sf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2xs);
+  padding: 1px var(--sf-space-xs);
+  border: var(--sf-rule) solid var(--sf-line-strong);
+  border-radius: var(--sf-radius-sm);
+  color: var(--sf-text-2);
+  font-size: var(--sf-fs-label);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sf-badge.gold { background: var(--sf-gold); border-color: var(--sf-gold); color: var(--sf-ink-on-gold); }
+.sf-badge.purple { background: var(--sf-purple); border-color: var(--sf-purple); color: var(--sf-ink-on-purple); }
+
+/* tab and view changes: one short rise, opacity and transform only */
+@keyframes sf-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+:focus-visible { outline: 2px solid var(--sf-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Shared hierarchy for setup, consent, and optional review tools. */
+.sf-section-title { margin: var(--sf-space-lg) 0 var(--sf-space-sm); font-family: var(--sf-font); font-size: var(--sf-fs-body); font-weight: 700; color: var(--sf-accent-text); }
+.sf-disclosure { padding: var(--sf-space-sm) 0; border-top: var(--sf-rule) solid var(--sf-line); }
+.sf-disclosure > summary { cursor: pointer; color: var(--sf-accent-text); font-size: var(--sf-fs-ui); font-weight: 600; line-height: 1.5; }
+.sf-disclosure > summary:hover { text-decoration: underline; }
+.sf-disclosure[open] > summary { margin-bottom: var(--sf-space-sm); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--sf-accent); }
+
+/* Workspace refresh: readable form controls and restrained university surfaces. */
+:root { --sf-fs-ui: 16px; --sf-fs-sm: 14px; --sf-radius: 6px; --sf-radius-sm: 4px; }
+.sf-field > span { font-size: 14px; font-weight: 700; }
+.sf-input, .sf-select { min-height: 46px; }
+.sf-btn { min-height: 44px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

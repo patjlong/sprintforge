@@ -1,0 +1,353 @@
+name: PR review
+# The review gate. How to read it and how to change it: docs/handbook/ci-and-review.md.
+# Rules: .github/review-rules.yml. Code: tools/pr_review.py, tools/data_scan.py.
+#
+# Trust boundary (KI-44, council review): under `pull_request` this file comes from the PR's merge commit, so a
+# person who can push a branch can rewrite any job here before anyone reviews it. So NOTHING here holds a write
+# token, a secret or a protected environment:
+# - Every job that checks out or runs the PR's code has a read-only token (contents: read, nothing else) and only
+#   uploads ONE findings file as an artifact named findings-<check id>. Checkouts keep no credentials.
+# - `summary` (read-only) collects those files, cross-checks each check against its job's own result, writes the
+#   whole summary to its job summary page and decides the gate. Require it in branch protection.
+# - Posting the sticky comment and the optional AI review live in pr-review-post.yml, which runs on
+#   `workflow_run` after this workflow completes. GitHub always reads that file from the default branch, so a PR
+#   cannot change it; it checks out only the default branch, reads this run's artifacts through the API as data
+#   and takes the PR's identity from GitHub's metadata. The workflow name above is what it listens for: rename
+#   both together.
+# Deliberately `pull_request`, never `pull_request_target`. A fork PR gets every check here and no comment.
+# That protects only the jobs as written here. Anyone who can push a branch to this repository can also edit this
+# file to ask for a write token; the control for that is who gets push access (forks only for everyone else,
+# read-only default workflow permissions): "Trust boundary" in docs/handbook/ci-and-review.md. Permissions are
+# read-only at the top and again on every job, so a new job never inherits more by accident.
+on:
+  pull_request:
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Base branch, release-pinned files, migrations, sfctl docs, shipped modules, dashes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python -B tools/pr_review.py policy --event "$GITHUB_EVENT_PATH" --base "origin/$BASE_REF" --out findings/policy.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-policy
+          path: findings/policy.json
+          if-no-files-found: ignore
+
+  lint-python:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      # Keep this version equal to ruff.version in .github/review-rules.yml.
+      - run: python -m pip install ruff==0.17.4
+      - name: ruff F and E9 (fails only when the count rises above the baseline)
+        run: >-
+          python -B tools/pr_review.py run --check lint-python --out findings/lint-python.json
+          --step 'ruff=ruff check --select F,E9 controller tools deploy/ubuntu tests --exclude upstream,third_party --output-format json --output-file ruff.json --exit-zero'
+          --parse ruff:ruff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-lint-python
+          path: findings/lint-python.json
+          if-no-files-found: ignore
+
+  lint-web:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: upstream/web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: upstream/web
+      - name: node --check on every page script, then the box build
+        run: >-
+          python -B tools/pr_review.py run --check lint-web --out findings/lint-web.json
+          --step 'node --check=find upstream/web/src/sprintforge -name "*.js" -print0 | xargs -0 -n1 node --check'
+          --step 'box build=cd upstream/web && CONFIG_FILE=config_poc.yaml VITE_SF_BOX=1 npm run build'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-lint-web
+          path: findings/lint-web.json
+          if-no-files-found: ignore
+
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: upstream/web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: upstream/web
+      - name: Fast suites, docs truth and every page test
+        run: >-
+          python -B tools/pr_review.py run --check tests --out findings/tests.json
+          --step 'team tools=python -B -m unittest discover -s tests -p "test_team*.py"'
+          --step 'controller features=python -B -m unittest discover -s controller -p "test_*.py"'
+          --step 'docs truth=python -B -m unittest discover -s controller/tests -p "test_docs_truth.py"'
+          --step 'npm test=cd upstream/web && npm test'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-tests
+          path: findings/tests.json
+          if-no-files-found: ignore
+
+  routing:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      # agent_check arrives with the AI-agent docs package. Until then the row warns instead of passing.
+      - name: icm_check and agent_check
+        run: |
+          set -- --step 'icm_check=python -B tools/icm_check.py'
+          if [ -f tools/agent_check.py ]; then
+            set -- "$@" --step 'agent_check=python -B tools/agent_check.py'
+          else
+            set -- "$@" --warn-step 'agent_check=echo "tools/agent_check.py is not in this tree yet" && exit 1'
+          fi
+          python -B tools/pr_review.py run --check routing --out findings/routing.json "$@"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-routing
+          path: findings/routing.json
+          if-no-files-found: ignore
+
+  grade-words:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Nothing on screen reads like a grade
+        run: >-
+          python -B tools/pr_review.py run --check grade-words --out findings/grade-words.json
+          --step 'no grade words=python -B -m unittest discover -s controller -p "test_no_grade_words.py"'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-grade-words
+          path: findings/grade-words.json
+          if-no-files-found: ignore
+
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # sha256 of gitleaks_8.30.1_linux_x64.tar.gz from the release's checksums file (checked 2026-11-24).
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Download gitleaks (pinned release binary, checksum verified)
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+      # gitleaks reads .gitleaks.toml and .gitleaksignore from the folder it scans and skips lines marked
+      # gitleaks:allow, so a PR could switch this check off with a two-line file (laptop, gitleaks 8.30.1: a
+      # PR-added allowlist took both scans from 1 finding to 0). Both scans get a config and an ignore folder
+      # outside the checkout and --ignore-gitleaks-allow. git mode loads the scanned folder's .gitleaksignore
+      # whatever --gitleaks-ignore-path says (same laptop check), so the working copies are removed first; git
+      # mode reads history, not the working copy, so nothing the PR changed is skipped.
+      - name: Use gitleaks' own default rules, not the PR's settings
+        run: |
+          {
+            echo '[extend]'
+            echo 'useDefault = true'
+          } > "$RUNNER_TEMP/gitleaks-base.toml"
+          mkdir -p "$RUNNER_TEMP/gitleaks-no-ignore"
+          rm -rf -- .gitleaks.toml .gitleaksignore
+      # Two scans. git mode reads `git log -p`, which prints no patch for a merge commit, so a line added only
+      # while resolving a merge conflict is invisible to it (checked on a laptop with gitleaks 8.30.1). The second
+      # scan feeds the PR's net added lines (merge resolutions included) to `gitleaks stdin`. `added-lines` skips
+      # each file's header by diff state, so an added line whose text starts with "++ " is still scanned.
+      - name: gitleaks on this PR's commits and on its net added lines (values redacted)
+        run: >-
+          python -B tools/pr_review.py run --check secrets --out findings/secrets.json
+          --step 'gitleaks commits=./gitleaks git --no-banner --redact --config "$RUNNER_TEMP/gitleaks-base.toml" --gitleaks-ignore-path "$RUNNER_TEMP/gitleaks-no-ignore" --ignore-gitleaks-allow --log-opts="origin/$BASE_REF..HEAD" --report-format json --report-path gitleaks.json .'
+          --step 'gitleaks net diff=git -c core.quotepath=false diff --no-color --no-ext-diff --no-textconv --unified=0 "origin/$BASE_REF...HEAD" | python -B tools/pr_review.py added-lines | ./gitleaks stdin --no-banner --redact --config "$RUNNER_TEMP/gitleaks-base.toml" --gitleaks-ignore-path "$RUNNER_TEMP/gitleaks-no-ignore" --ignore-gitleaks-allow --report-format json --report-path gitleaks-diff.json'
+          --parse gitleaks:gitleaks.json --parse gitleaks:gitleaks-diff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-secrets
+          path: findings/secrets.json
+          if-no-files-found: ignore
+
+  data:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Invented data only (data_scan on the PR's diff)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python -B tools/data_scan.py --base "origin/$BASE_REF" --out findings/data.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-data
+          path: findings/data.json
+          if-no-files-found: ignore
+
+  bench:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: upstream/web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: upstream/web
+      # The row is SKIP when tools/bench_ci.py, tools/bench_check.py or benchmarks/baseline.json is missing.
+      # Runner numbers are not server numbers: counts, schema and bundle bytes can fail, timings only warn.
+      - name: Box build, bench_ci --quick, bench_check against benchmarks/baseline.json
+        run: >-
+          python -B tools/pr_review.py run --check bench --out findings/bench.json
+          --require tools/bench_ci.py --require tools/bench_check.py --require benchmarks/baseline.json
+          --step 'box build=cd upstream/web && CONFIG_FILE=config_poc.yaml VITE_SF_BOX=1 npm run build'
+          --step 'bench_ci=mkdir -p runtime && python tools/bench_ci.py --quick --bundle-dir upstream/web/dist --out runtime/bench.json'
+          --step 'bench_check=python tools/bench_check.py --baseline benchmarks/baseline.json --current runtime/bench.json'
+          --details-step bench_check --warn-pattern '\bWARN\b.*'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-bench
+          path: findings/bench.json
+          if-no-files-found: ignore
+
+  # Read-only. Runs the PR's own tools/pr_review.py on data only (the findings and each job's result), so the
+  # summary page and the gate reflect the PR's version of the rules. Require this job in branch protection.
+  # The AI review row is not here: that review runs in pr-review-post.yml, after this run.
+  summary:
+    needs: [policy, lint-python, lint-web, tests, routing, grade-words, secrets, data, bench]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    env:
+      NEEDS_JSON: ${{ toJSON(needs) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      # Not merged: each artifact lands in findings/findings-<check id>/ and is validated as such.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          pattern: findings-*
+          path: findings
+      - name: Write the full summary to this job's summary page
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -B tools/pr_review.py summarize --dir findings --needs-env NEEDS_JSON --out comment.md --run-url "$RUN_URL"
+      - name: Decide the gate
+        id: decide
+        if: success() || failure()
+        run: python -B tools/pr_review.py gate --dir findings --needs-env NEEDS_JSON --output "$GITHUB_OUTPUT" --exit-zero
+      - name: Gate (fails on a hard rule, a check that did not report, or a check job that did not succeed)
+        if: success() || failure()
+        env:
+          GATE: ${{ steps.decide.outputs.gate }}
+        run: |
+          echo "gate: ${GATE:-none}"
+          [ "$GATE" = pass ] || [ "$GATE" = warn ]

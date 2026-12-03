@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Modified for SprintForge (2026-09-24: English title and description, no CDN links or console script;
+     2026-09-29: the empty icon). src/main.js picks the app from the URL hash. Keep the word SprintForge
+     in this page: Start-SprintForge-Demo.ps1 looks for it to recognize a running page. -->
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SprintForge interviewer prototype: a local avatar that runs practice interviews and oral exams.">
+    <title>SprintForge</title>
+    <link rel="icon" type="image/png" href="./forge-icon.png">
+    <!-- No CDN links: everything this page loads comes from the page server itself. -->
+    <style>
+      .forge-start{display:grid;place-items:center;height:100vh;background:#211331}
+      @media(prefers-reduced-motion:no-preference){
+        .forge-start img{animation:forge-strike .8s ease-out both;transform-origin:50% 76%}
+        @keyframes forge-strike{0%{opacity:0;transform:rotate(-10deg) scale(.90)}65%{opacity:1;transform:rotate(2deg) scale(1.03)}100%{transform:none}}
+      }
+    </style>
+</head>
+<body>
+    <div id="app"><div class="forge-start" role="status" aria-label="Loading SprintForge">
+      <img src="./forge-icon.png" alt="" width="68" height="68">
+    </div></div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# venv-backend on the box ($SF_HOME/venvs/backend): upstream/src/server/app.py with Wav2Lip, MuseTalk 1.5
+# and aiortc (CONTRACT.md section 2, plan "App rewire" item 2). Added 2026-10-13, re-checked 2026-10-14.
+# Target: CPython 3.11, linux x86_64, manylinux_2_28 or older. build_usb.py wheels locks this with uv
+# (x86_64-manylinux_2_28, hashed) and host pip downloads the wheels, with https://download.pytorch.org/whl/cu128
+# as an extra index for the torch family (sm_120 Blackwell kernels).
+# Pins are what the 2026-10-13 verifiers found; the lock re-checks them when the wheelhouse is built.
+
+# torch family, cu128 builds only (the laptop's cu124 builds have no Blackwell kernels).
+# torchaudio is not imported by the backend today; it stays so the torch family matches the plan's pins.
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128
+torchaudio==2.9.1+cu128
+
+# MuseTalk 1.5: the vendored models/unet.py (diffusers UNet2DConditionModel) and models/vae.py (diffusers
+# AutoencoderKL, PIL, torchvision), utils/audio_processor.py and whisper/audio2feature.py (transformers
+# WhisperModel + AutoFeatureExtractor), utils/utils.py (einops). accelerate lets diffusers load weights lazily.
+diffusers>=0.32,<0.36
+transformers>=4.46,<5
+huggingface-hub<1
+accelerate
+einops
+safetensors
+
+# shared numeric and media stack
+numpy<2
+opencv-python-headless<4.12
+pillow
+scipy
+librosa
+resampy
+soundfile
+av
+tqdm
+
+# server: aiohttp routes, aiohttp-cors, aiortc WebRTC (aiortc 1.15 wants av>=14,<18).
+# src/server/aioice_patch.py also imports aioice and ifaddr directly; both come with aiortc and the lock pins them.
+aiohttp
+aiohttp-cors
+aiortc==1.15.0
+
+# config and misc. omegaconf is only imported by musetalk/utils/training_utils.py (training, never on the box);
+# it stays because the plan lists it, and it pulls antlr4-python3-runtime 4.9.3, which PyPI ships only as an
+# sdist: build_usb.py SDIST_BUILD builds that pure-python package into a py3-none-any wheel on the laptop.
+PyYAML
+omegaconf
+requests
+# the governor and doctor read VRAM through NVML when it is importable
+nvidia-ml-py
+
+# Import check, 2026-10-14: an ast walk over every upstream/src file the export allowlist ships (the vendored
+# musetalk/models included) and over controller/make_*_avatar.py, which run on this venv (SF_BACKEND_PYTHON).
+# Every import on the runtime path is covered above or by a dependency (aioice, ifaddr, yarl, huggingface_hub).
+# Left out on purpose:
+# - openai: src/llm/engines/openai.py now imports it inside try/except (the box backend has none; only /human
+#   type "chat" uses it and the edge never exposes that route). Dropped from this file on 2026-10-14.
+# - edge-tts, azure speech, websockets, gradio_client, requests-based cloud TTS: src/tts/engines/__init__.py
+#   imports engines on first use, and the box only runs GatewayTTS.
+# - the "logger" package (src/utils/webrtc.py), mmpose/mmcv/mmdet (musetalk/utils/preprocessing.py, laptop
+#   prep env only), bitsandbytes (training_utils.py), onnx/onnxruntime/thop (ultralight avatar, not shipped
+#   to the box config), pyaudio (base.py play_audio, local playback only), lws (wav2lip/audio.py, off by hparams).
+# Uncertain until the lock runs: whether every pin has a cp311 manylinux_2_28-or-older wheel (numba and
+# llvmlite for librosa/resampy, pylibsrtp and google-crc32c for aiortc); a missing one fails the wheels step loudly.

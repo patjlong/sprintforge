@@ -1,0 +1,32 @@
+# SprintForge lip-sync backend on 127.0.0.1:38110 (upstream/src/server/app.py). User unit.
+# Template: sfsetup fills in the placeholders. Starts after sf-ollama has preloaded its model,
+# so the model's VRAM is claimed first. Never enabled at boot.
+# No PrivateDevices=, NoNewPrivileges= or DevicePolicy=: they would hide or restrict the GPU.
+# Output goes to the user journal: sfctl logs <unit>.
+[Unit]
+Description=SprintForge lip-sync backend (127.0.0.1:38110)
+PartOf=sprintforge.target
+# every failure runs sf-diag@, a crash bundle for the laptop (contract 10f); systemd 255 triggers OnFailure= on
+# each one, also when Restart= then restarts the unit, and diag makes at most one bundle per unit a minute
+OnFailure=sf-diag@%n.service
+# a unit that cannot start (for example another team took its port) stops restarting after 5 starts in 10 minutes
+# and stays failed (start-limit-hit); its OnFailure= crash bundle then names the cause (council 2026-10-19). The limit
+# also counts manual starts: after 5 starts in 10 minutes run systemctl --user reset-failed, then sfctl start.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+After=sf-ollama.service
+
+[Service]
+Type=exec
+EnvironmentFile=@SF_HOME@/env
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=@SF_HOME@/app/current/upstream
+ExecStartPre=nvidia-smi -L
+ExecStart=@SF_HOME@/venvs/backend/bin/python src/server/app.py --config config/config_box.yaml
+# Restart=always, not on-failure: systemd counts a SIGTERM from outside (a kill, a tool) as a clean stop, so
+# on-failure never brought the service back and it went down silently. sfctl stop uses systemctl stop, which never
+# triggers a restart. An outside SIGTERM now restarts the unit but is not a "failure", so it leaves no crash bundle.
+Restart=always
+RestartSec=5
+TimeoutStartSec=600
+TimeoutStopSec=30

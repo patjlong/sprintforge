@@ -1,0 +1,27 @@
+{"time": "2026-11-20T15:00:00.100000+00:00", "kind": "tts_prewarm", "bank": "invented-bank", "avatar": "invented", "voice": "am_michael", "sentences": 4, "seconds": 6.1}
+{"time": "2026-11-20T15:00:02.100000+00:00", "kind": "asr", "audio_seconds": 5.4, "seconds": 2.6, "chars": 71}
+{"time": "2026-11-20T15:00:05.000000+00:00", "kind": "generate", "host": "local", "ms": 1800, "max_tokens": 60}
+{"time": "2026-11-20T15:00:05.050000+00:00", "kind": "clip_played", "clip": "okay", "ms": 50}
+{"time": "2026-11-20T15:00:05.300000+00:00", "kind": "interview_turn", "session": "20261120-150000-0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e", "label": "partial", "rule": null, "action": "follow_up", "confidence": 0.41}
+{"time": "2026-11-20T15:00:08.000000+00:00", "kind": "tts", "chars": 48, "audio_seconds": 3.0, "seconds": 4.2, "voice": "am_michael", "persist": false}
+{"time": "2026-11-20T15:00:40.000000+00:00", "kind": "asr", "audio_seconds": 4.1, "seconds": 2.0, "chars": 55}
+{"time": "2026-11-20T15:00:42.100000+00:00", "kind": "clip_played", "clip": "transition", "ms": 48}
+{"time": "2026-11-20T15:00:42.160000+00:00", "kind": "clip_played", "clip": "question", "ms": 52}
+{"time": "2026-11-20T15:00:42.300000+00:00", "kind": "interview_turn", "session": "20261120-150000-0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e", "label": "answered", "rule": null, "action": "next", "confidence": 0.88}
+{"time": "2026-11-20T15:00:45.000000+00:00", "kind": "tts", "chars": 20, "audio_seconds": 1.5, "seconds": 2.0, "voice": "am_michael", "persist": false}
+{"time": "2026-11-24T14:01:01.850000+00:00", "kind": "asr", "audio_seconds": 6.2, "seconds": 1.84, "chars": 88, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 4}
+{"time": "2026-11-24T14:01:04.000000+00:00", "kind": "clip_played", "clip": "okay", "ms": 45, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 4}
+{"time": "2026-11-24T14:01:05.500000+00:00", "kind": "generate", "host": "local", "ms": 1500, "max_tokens": 60, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 4}
+{"time": "2026-11-24T14:01:05.641000+00:00", "kind": "interview_turn", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 6, "label": "partial", "rule": null, "action": "follow_up", "confidence": 0.44, "lock_wait_ms": 0, "check_ms": 2, "route_ms": 2100, "act_ms": 1658, "save_ms": 30}
+{"time": "2026-11-24T14:01:05.660000+00:00", "kind": "turn_timing", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 4, "bytes": 196044, "asr_ms": 1850, "engine_ms": 3805, "total_ms": 5660, "outcome": "answered"}
+{"time": "2026-11-24T14:01:09.200000+00:00", "kind": "tts", "chars": 52, "audio_seconds": 3.1, "seconds": 3.4, "voice": "am_michael", "persist": false}
+{"time": "2026-11-24T14:01:42.300000+00:00", "kind": "asr", "audio_seconds": 7.0, "seconds": 2.29, "chars": 96, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 7}
+{"time": "2026-11-24T14:01:44.270000+00:00", "kind": "clip_played", "clip": "transition", "ms": 60, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 7}
+{"time": "2026-11-24T14:01:44.330000+00:00", "kind": "clip_played", "clip": "question", "ms": 55, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 7}
+{"time": "2026-11-24T14:01:44.358000+00:00", "kind": "interview_turn", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 7, "label": "answered", "rule": null, "action": "next", "confidence": 0.91, "lock_wait_ms": 0, "check_ms": 1, "route_ms": 1900, "act_ms": 130, "save_ms": 25}
+{"time": "2026-11-24T14:01:44.370000+00:00", "kind": "turn_timing", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 7, "bytes": 240000, "asr_ms": 2300, "engine_ms": 2065, "total_ms": 4370, "outcome": "answered"}
+{"time": "2026-11-24T14:02:20.870000+00:00", "kind": "asr", "audio_seconds": 1.1, "seconds": 0.84, "chars": 0, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 9}
+{"time": "2026-11-24T14:02:20.900000+00:00", "kind": "turn_timing", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 9, "bytes": 18000, "asr_ms": 850, "engine_ms": 12, "total_ms": 900, "outcome": "nothing_heard"}
+{"time": "2026-11-24T14:02:50.400000+00:00", "kind": "clip_played", "clip": "transition", "ms": 70, "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 10}
+{"time": "2026-11-24T14:02:50.500000+00:00", "kind": "interview_turn", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "turn": 11, "label": "skip", "rule": "rule:skip", "action": "next", "confidence": null, "lock_wait_ms": 0, "check_ms": 1, "route_ms": 0, "act_ms": 140, "save_ms": 20}
+{"time": "2026-11-24T14:03:30.000000+00:00", "kind": "interview_auto_closed", "session": "20261124-140000-0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "reason": "invented"}

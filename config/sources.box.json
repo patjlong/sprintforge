@@ -1,0 +1,65 @@
+{
+  "note": "Box settings (SF_PROFILE=box, and the box export, which has no sources.json). Model paths are relative to the release folder $SF_HOME/app/<version>, so ../../models is $SF_HOME/models, where setup puts kokoro and Parakeet (deploy/ubuntu/CONTRACT.md section 2). Retrieval, assist hosts, the mac queries, web search and mini sync are off.",
+  "local_roots": [],
+  "mac": {
+    "enabled": false,
+    "host": "",
+    "fixed_queries": []
+  },
+  "web": {
+    "enabled": false,
+    "max_results": 3
+  },
+  "limits": {
+    "max_local_files_scanned": 2500,
+    "max_local_file_bytes": 500000,
+    "max_excerpt_chars": 2400,
+    "max_web_page_bytes": 500000,
+    "max_mac_output_chars": 60000
+  },
+  "retrieval": {
+    "enabled": false,
+    "endpoints": [],
+    "mini_sync": {
+      "enabled": false
+    },
+    "laptop_agent": {
+      "enabled": false
+    }
+  },
+  "tts": {
+    "enabled": true,
+    "model": "../../models/kokoro/kokoro-v1.0.int8.onnx",
+    "voices": "../../models/kokoro/voices-v1.0.bin",
+    "voice": "am_michael",
+    "threads": 4
+  },
+  "router": {
+    "permutations": 1
+  },
+  "interview": {
+    "backend_url": "http://127.0.0.1:38110"
+  },
+  "asr": {
+    "enabled": true,
+    "engine": "faster-whisper",
+    "model": "base.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "language": "en",
+    "word_timestamps": true,
+    "parakeet": {
+      "model": "nemo-parakeet-tdt-0.6b-v2",
+      "path": "../../models/parakeet-tdt-0.6b-v2",
+      "quantization": "int8",
+      "max_segment_seconds": 20
+    }
+  },
+  "assist": {
+    "hosts": [],
+    "local": {
+      "name": "box"
+    }
+  }
+}

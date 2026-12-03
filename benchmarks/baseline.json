@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "meta": {
+    "label": "laptop",
+    "date": "2026-11-25T05:38:39+00:00",
+    "quick": false,
+    "repeats": {
+      "rules": 500,
+      "migrate": 10,
+      "save": 50,
+      "sweep": 5,
+      "icm": 3
+    },
+    "git": {
+      "rev": "764ae090f7f4dabf36ad418d215b485cc3dd95d9",
+      "short": "764ae09",
+      "source": "Sprint 4 handover",
+      "dirty": false
+    },
+    "machine": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "system": "Windows",
+      "release": "11",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "python": "3.12.10",
+      "implementation": "CPython",
+      "cpu_count": 16
+    },
+    "bundle_dir": "upstream/web/dist",
+    "seconds": 10.74,
+    "step_seconds": {
+      "tests": 1.09,
+      "quick_rules": 0.22,
+      "migrate": 0.17,
+      "save_attempt": 0.38,
+      "sweep": 7.07,
+      "lock_wait": 1.11,
+      "icm_check": 0.36
+    },
+    "sweep_sizes": [
+      100,
+      1000
+    ]
+  },
+  "metrics": {
+    "bundle.SprintForgeShell.css.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 17648
+    },
+    "bundle.SprintForgeShell.css.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 109797
+    },
+    "bundle.SprintForgeShell.js.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 91516
+    },
+    "bundle.SprintForgeShell.js.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 282704
+    },
+    "bundle.index.js.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 1108
+    },
+    "bundle.index.js.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 2169
+    },
+    "bundle.total_css.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 17648
+    },
+    "bundle.total_css.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 109797
+    },
+    "bundle.total_js.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 121061
+    },
+    "bundle.total_js.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 356657
+    },
+    "bundle.vendor.js.gzip": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 28437
+    },
+    "bundle.vendor.js.raw": {
+      "kind": "bytes",
+      "unit": "bytes",
+      "value": 71784
+    },
+    "db_migrate_ms": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 12.183,
+      "note": "median of 10 new files"
+    },
+    "icm_check_ms": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 115.364,
+      "note": "median of 3, exit 0"
+    },
+    "list_only_wait_ms": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 0.445,
+      "note": "list_sessions() alone during the same router call (it takes no lock)"
+    },
+    "lock_wait_ms": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 512.228,
+      "note": "sweep() + list_sessions() while answer() holds the engine lock in a 0.5 s router call"
+    },
+    "quick_rules_us": {
+      "kind": "time",
+      "unit": "us",
+      "value": 272.9,
+      "note": "all 24 router_eval replies, median of 500"
+    },
+    "save_attempt_ms.n20.median": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 1.939,
+      "note": "50 runs"
+    },
+    "save_attempt_ms.n20.p95": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 2.05,
+      "note": "50 runs"
+    },
+    "save_attempt_ms.n5.median": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 2.039,
+      "note": "50 runs"
+    },
+    "save_attempt_ms.n5.p95": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 2.176,
+      "note": "50 runs"
+    },
+    "save_attempt_ms.n60.median": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 2.013,
+      "note": "50 runs"
+    },
+    "save_attempt_ms.n60.p95": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 2.172,
+      "note": "50 runs"
+    },
+    "schema.migration_files": {
+      "kind": "count",
+      "unit": "files",
+      "value": 4
+    },
+    "schema.tables": {
+      "kind": "count",
+      "unit": "tables",
+      "value": 22,
+      "rule": "schema"
+    },
+    "schema.user_version": {
+      "kind": "count",
+      "unit": "version",
+      "value": 4,
+      "rule": "schema"
+    },
+    "sweep_ms.n100": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 20.229,
+      "note": "100 sessions (3 active), median of 5 after one warm-up"
+    },
+    "sweep_ms.n1000": {
+      "kind": "time",
+      "unit": "ms",
+      "value": 132.868,
+      "note": "1000 sessions (3 active), median of 5 after one warm-up"
+    },
+    "tests.controller": {
+      "kind": "count",
+      "unit": "tests",
+      "value": 336,
+      "suite": "controller/test_*.py"
+    },
+    "tests.controller_tests": {
+      "kind": "count",
+      "unit": "tests",
+      "value": 720,
+      "suite": "controller/tests/test_*.py"
+    },
+    "tests.deploy": {
+      "kind": "count",
+      "unit": "tests",
+      "value": 429,
+      "suite": "deploy/ubuntu/tests/test_*.py"
+    },
+    "tests.node_files": {
+      "kind": "count",
+      "unit": "files",
+      "value": 14,
+      "suite": "upstream/web/src/sprintforge/*.test.js"
+    },
+    "tests.team": {
+      "kind": "count",
+      "unit": "tests",
+      "value": 278,
+      "suite": "tests/test_team*.py"
+    }
+  },
+  "notes": {}
+}

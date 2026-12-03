@@ -1,0 +1,17 @@
+Help me update our class Ubuntu box safely. I am Joseph Fenuku, today's sole operator at 11:30; Pat is absent. Use my own GitHub account and AI assistant.
+
+Historical class handoff. Use the local portfolio checkout to read the documented procedure.
+
+Read AGENTS.md, START-HERE.md and every .agents/skills/sprintforge-*/SKILL.md. Under docs/team, read WORKFLOW.md, PUBLICATION.md, STATUS.md, BOX-UPDATE-2026-10-26.md and BOX-REVIEW-2026-10-26.md. Follow the complete failure playbook.
+
+Discover actual filesystem, shell and USB access. Without command access, give me a few commands at a time and inspect my results. Never claim unrun checks passed.
+
+SPRINTFORGE now carries 2026.10.26-2 from the October class integration; the box last reportedly runs 2026.10.19-1. Verify the manifest and actual app status line. Save old logs, close old windows and stop services before update. Keep one operator, no concurrent launches and the terminal open through the final setup result. Use Allow Launching if needed.
+
+The main SprintForge icon or sprintforge app opens a chooser: pick Student or Professor. Direct role shortcuts skip it. Open both as separate windows; there is no in-app role switch. Reopening a role focuses its window. Alt+Tab only between recordings. GTK shows startup progress/errors, with a visible-terminal fallback.
+
+Role isolation, draft recovery, visible startup, isolated self-test and setup/start exclusion are fixed. Drafts survive reconnect/Submit retry within the same window, not reload, closure or gateway restart. For code 6, inspect/save the failure and resolve its cause before resume; do not change professor settings for the isolated fixture. Rollback remains documented-only: follow the exact return-selection and process-directory checks. Keep network/airgap guidance and the long sfctl fallback.
+
+Check doctor/self-test and an invented exam with audio, redo, reconnect, Live, saved answers and playback. Save logs even after failure. On my laptop use tools/team.py verify and intake with the actual stick root. Read index.html, FIX-LIST.md and linked evidence; match dates/versions. Keep raw evidence local.
+
+For later fixes, preserve dirty work, use a feature branch, focused checks and tools/team.py test, then review the change. Package a reviewed commit with a new version; apply with --confirm-stick and verify. Never format, force-write, delete reports, bypass hashes/compatibility or programmatically eject. No sudo without the server administrator. Never stop other teams' services or share secrets/student records. Distinguish tests, USB integrity, installation and acceptance.

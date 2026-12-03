@@ -1,0 +1,287 @@
+{
+  "courses": [
+    {
+      "id": "sample-sad",
+      "title": "Sample course: Systems Analysis and Design",
+      "code": "SAMPLE 454",
+      "sample": true,
+      "exams": [
+        {
+          "id": "oral-midterm",
+          "title": "Midterm oral exam (sample)",
+          "mode": "oral_exam",
+          "bank_id": "sample-oral-exam"
+        },
+        {
+          "id": "cis-425",
+          "title": "CIS 425",
+          "mode": "oral_exam",
+          "bank_id": "sample-sad--cis-425"
+        }
+      ]
+    },
+    {
+      "id": "sample-career",
+      "title": "Sample course: Career readiness",
+      "code": "SAMPLE 101",
+      "sample": true,
+      "exams": [
+        {
+          "id": "practice-interview",
+          "title": "Practice interview (sample)",
+          "mode": "interview",
+          "bank_id": "sample-interview"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test",
+      "code": "123",
+      "sample": false,
+      "exams": [
+        {
+          "id": "test-exam",
+          "title": "test exam",
+          "mode": "oral_exam",
+          "bank_id": "test--test-exam"
+        }
+      ]
+    },
+    {
+      "id": "demo-exams",
+      "title": "Demo exams (easy questions)",
+      "code": "DEMO",
+      "sample": true,
+      "demo": true,
+      "sample_class_list": true,
+      "exams": [
+        {
+          "id": "regular-oral-exam",
+          "title": "Regular oral exam: hold to answer, a follow-up only when an answer is vague",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--regular-oral-exam",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 5,
+            "follow_up_policy": "when_vague",
+            "max_follow_ups": 1,
+            "question_order": "in_order",
+            "time_limit_seconds": null,
+            "redos_allowed": 1,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": 30,
+            "attempts_allowed": 1,
+            "avatar_id": "prof_duke",
+            "background_id": "exam-room",
+            "background_soft": false,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "interview",
+          "title": "Interview: hands-free, follow-ups from the question bank",
+          "mode": "interview",
+          "bank_id": "demo-exams--interview",
+          "preset": {
+            "mode": "interview",
+            "questions": 4,
+            "follow_up_policy": null,
+            "max_follow_ups": null,
+            "question_order": "in_order",
+            "time_limit_seconds": null,
+            "redos_allowed": 1,
+            "show_transcript_to_student": false,
+            "answer_style": "hands_free",
+            "identity_check": "off",
+            "session_minutes": 20,
+            "attempts_allowed": 1,
+            "avatar_id": "prof_duke",
+            "background_id": "faculty-office",
+            "background_soft": true,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "index-cards",
+          "title": "Index cards: full table of 25 cards, answer 3, one follow-up on each",
+          "mode": "index_cards",
+          "bank_id": "demo-exams--index-cards",
+          "preset": {
+            "mode": "index_cards",
+            "questions": 3,
+            "follow_up_policy": "one_per_question",
+            "max_follow_ups": null,
+            "question_order": "random",
+            "time_limit_seconds": null,
+            "redos_allowed": 1,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": 15,
+            "attempts_allowed": 1,
+            "avatar_id": "prof_duke",
+            "background_id": "purple-gold-studio",
+            "background_soft": false,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "hands-free-follow-ups",
+          "title": "Oral exam: hands-free, one follow-up per question, random order",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--hands-free-follow-ups",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 4,
+            "follow_up_policy": "one_per_question",
+            "max_follow_ups": null,
+            "question_order": "random",
+            "time_limit_seconds": null,
+            "redos_allowed": 2,
+            "show_transcript_to_student": false,
+            "answer_style": "hands_free",
+            "identity_check": "off",
+            "session_minutes": 10,
+            "attempts_allowed": 1,
+            "avatar_id": "prof_duke",
+            "background_id": "lecture-hall",
+            "background_soft": true,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "hold-no-follow-ups",
+          "title": "Oral exam: hold to answer, no follow-ups, no redos",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--hold-no-follow-ups",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 5,
+            "follow_up_policy": "none",
+            "max_follow_ups": null,
+            "question_order": "in_order",
+            "time_limit_seconds": null,
+            "redos_allowed": 0,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": null,
+            "attempts_allowed": 1,
+            "avatar_id": "shadow",
+            "background_id": "none",
+            "background_soft": false,
+            "idle_close_minutes": 15,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "timed-30-seconds",
+          "title": "Timed oral exam: 30 seconds per answer, 5 minute session",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--timed-30-seconds",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 4,
+            "follow_up_policy": "when_vague",
+            "max_follow_ups": 1,
+            "question_order": "random",
+            "time_limit_seconds": 30,
+            "redos_allowed": 1,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": 5,
+            "attempts_allowed": 1,
+            "avatar_id": "duke-dog-pixel",
+            "background_id": "exam-room",
+            "background_soft": true,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "redos-and-transcript",
+          "title": "Oral exam: 3 redos allowed, transcript shown to the student",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--redos-and-transcript",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 3,
+            "follow_up_policy": "when_vague",
+            "max_follow_ups": 2,
+            "question_order": "in_order",
+            "time_limit_seconds": null,
+            "redos_allowed": 3,
+            "show_transcript_to_student": true,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": 15,
+            "attempts_allowed": 1,
+            "avatar_id": "duke-dog",
+            "background_id": "purple-gold-studio",
+            "background_soft": true,
+            "idle_close_minutes": 0,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "two-questions-30-seconds",
+          "title": "30 second exam: 2 questions, no follow-ups (a quick take on camera)",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--two-questions-30-seconds",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 2,
+            "follow_up_policy": "none",
+            "max_follow_ups": null,
+            "question_order": "in_order",
+            "time_limit_seconds": null,
+            "redos_allowed": 0,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "off",
+            "session_minutes": 5,
+            "attempts_allowed": 1,
+            "avatar_id": "prof_duke",
+            "background_id": "none",
+            "background_soft": false,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        },
+        {
+          "id": "class-list-check-in",
+          "title": "Oral exam: class list check-in, 2 attempts per student",
+          "mode": "oral_exam",
+          "bank_id": "demo-exams--class-list-check-in",
+          "preset": {
+            "mode": "oral_exam",
+            "questions": 3,
+            "follow_up_policy": null,
+            "max_follow_ups": null,
+            "question_order": "in_order",
+            "time_limit_seconds": 60,
+            "redos_allowed": 1,
+            "show_transcript_to_student": false,
+            "answer_style": "hold",
+            "identity_check": "class_list",
+            "session_minutes": 10,
+            "attempts_allowed": 2,
+            "avatar_id": "prof_duke",
+            "background_id": "lecture-hall",
+            "background_soft": false,
+            "idle_close_minutes": 60,
+            "closes_at": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Python packages for gateway-venv (Python 3.12), the process that runs the interviewer,
+# the local voice (Kokoro) and local speech recognition (faster-whisper).
+# Versions are the ones the prototype ran with on 2026-09-29.
+#   uv pip install --python gateway-venv/Scripts/python.exe -r controller/requirements-gateway.txt   (Windows)
+#   uv pip install --python gateway-venv/bin/python -r controller/requirements-gateway.txt           (Linux)
+faster-whisper==1.2.1
+# Newer PyAV removed metadata_errors, still used by this faster-whisper decoder.
+av==16.0.1
+kokoro-onnx==0.6.1
+onnxruntime==1.27.0
+numpy
+pillow
+pillow-heif==1.8.0
+pypdf==6.19.0

@@ -1,0 +1,39 @@
+{
+  "id": "sample-sad--cis-425",
+  "title": "CIS 425",
+  "mode": "oral_exam",
+  "sample": false,
+  "notes": "",
+  "follow_up_policy": "when_vague",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for joining. I'll ask you a few questions. Take your time and answer out loud. Your professor does all of the grading.",
+  "closing": "That was the last question. Thank you. Your professor will review this session.",
+  "questions": [
+    {
+      "id": "m5d3fa5",
+      "topic": "Blockchain in class",
+      "text": "Walk through the process of how a nonce is used in a Blockchain to validate a block.",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up": "What is the purpose of the process of matching the nonce to the hash in Blockchain?",
+      "follow_up_mode": "written",
+      "answer_requirement": "auto",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "A nonce is used to validate a block by adjusting its value to make the hash start with a certain number of 000",
+        "This validation process is called mining",
+        "The nonce becomes invalid if any data within the block is changed"
+      ],
+      "origin": "materials",
+      "source": {
+        "file": "Blockchain in class.docx",
+        "where": "Start of the file",
+        "draft_id": "dd73e6b3a"
+      },
+      "type": "process",
+      "difficulty": "intro"
+    }
+  ],
+  "updated": "2026-10-14T06:13:06+00:00"
+}

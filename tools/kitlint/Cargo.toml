@@ -1,0 +1,16 @@
+[package]
+name = "kitlint"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Check a finished SprintForge release kit folder on the laptop before a Pi courier trip"
+publish = false
+
+# No dependencies on purpose: std only, so it builds offline and there is nothing third-party to vet.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,1 @@
+# unet.py and vae.py: vendored unchanged from https://github.com/TMElyralab/MuseTalk musetalk/models/ at commit 0a89dec45a0192b824e3cf4daf96c239440c5ed8 (MIT, see LICENSE here), SprintForge 2026-10-14.

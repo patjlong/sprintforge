@@ -1,0 +1,45 @@
+# SprintForge backend settings for the Ubuntu box (2026-10-13). Derived from config_poc.yaml (the laptop
+# file, unchanged), never from config_musetalk.yaml, which points at cloud services.
+# sf-backend runs: src/server/app.py --config config/config_box.yaml (WorkingDirectory upstream/).
+# Ports follow deploy/ubuntu/CONTRACT.md: this backend on 127.0.0.1:38110, the gateway on 127.0.0.1:38100
+# (the gateway TTS and ASR engines call /tts and /asr there by default). The edge (HTTPS on SF_EDGE_PORT, 8600 on the
+# box since 2026-11-09) is the only LAN listener. WebRTC settings come from the environment (SF_PROFILE, SF_LAN_IP, SF_UDP_MIN, SF_UDP_MAX,
+# SF_ICE_LOOPBACK), applied by src/server/aioice_patch.py. Only keys in src/config/schema.py are allowed.
+# Avatar: Wav2Lip on the Professor Duke loop is the floor. Live MuseTalk is the flagged switch: set
+# model.type to musetalk (and avatar_id to the MuseTalk-prepared Duke folder) only after `sfctl doctor`
+# passes it on the box and src/avatars/musetalk/models/{unet,vae}.py are vendored.
+# batch_size 8 is the starting point; the bench (M1-M3) may change it.
+# The llm block only serves /human type "chat" and /asr, which the edge never exposes; the exam's model
+# calls go through the gateway.
+app:
+  listenport: 38110
+  listenhost: 127.0.0.1
+  max_session: 1
+  ssl: false
+model:
+  type: musetalk
+  avatar_id: prof_duke_mt
+  batch_size: 8
+  model_path: ./models
+tts:
+  type: gateway
+  ref_file: default
+asr:
+  mode: server
+  type: gateway
+  model_size: base
+  language: en
+  device: auto
+llm:
+  api_key: local-box-key
+  base_url: http://127.0.0.1:38100/v1
+  model: llama3.2:latest
+audio:
+  fps: 50
+  sample_rate: 16000
+video:
+  width: 450
+  height: 450
+  fps: 25
+custom_video:
+  config_path: ''

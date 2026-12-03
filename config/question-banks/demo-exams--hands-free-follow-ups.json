@@ -1,0 +1,102 @@
+{
+  "id": "demo-exams--hands-free-follow-ups",
+  "title": "Oral exam: hands-free, one follow-up per question, random order",
+  "mode": "oral_exam",
+  "sample": true,
+  "notes": "Invented, very easy questions for demos and recordings. Each one has one obvious answer, so anybody can answer out loud in a few seconds. Change or replace them in Question banks.",
+  "follow_up_policy": "one_per_question",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for joining. This is a practice exam with very easy questions, and I may ask a short follow-up after an answer. Your professor does all of the grading.",
+  "closing": "That was the last question. Thank you. Your professor will review this session.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Colors",
+      "text": "What color is a banana?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "high",
+      "follow_up": "And what color is a banana before it is ripe?",
+      "follow_up_mode": "written",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "identify",
+      "follow_up_strong_points": [
+        "Green"
+      ],
+      "strong_points": [
+        "Yellow"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q2",
+      "topic": "Multiplication",
+      "text": "What is 3 times 3?",
+      "probe_hints": [
+        "how they got the answer"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "9 | nine"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q3",
+      "topic": "Counting",
+      "text": "How many wheels does a bicycle have?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up": "And how many wheels does a tricycle have?",
+      "follow_up_mode": "written",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "identify",
+      "follow_up_strong_points": [
+        "3 | three"
+      ],
+      "strong_points": [
+        "2 | two"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q4",
+      "topic": "Opposites",
+      "text": "What is the opposite of big?",
+      "probe_hints": [
+        "an example of something big"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Small | little"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q5",
+      "topic": "Animal sounds",
+      "text": "What sound does a duck make?",
+      "probe_hints": [
+        "where ducks live"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Quack"
+      ],
+      "difficulty": "intro"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Python packages the SprintForge controller needs on top of upstream's uv.lock.
+# Two environments matter: the gateway runs from gateway-venv (Python 3.12 base, system site packages
+# visible; it already saw pypdf 6.16.2 on 2026-09-29), while tests, builders and the backend use
+# upstream/.venv (Python 3.11), where pypdf 6.19.0 was installed on 2026-09-29.
+# Installed into upstream/.venv with `uv pip install` so the pinned torch stack is not re-synced.
+# Note: a later `uv sync` in upstream/ removes anything not in its lock; reinstall these after one.
+#   uv pip install --python upstream/.venv/Scripts/python.exe -r controller/requirements-extra.txt
+# For the air-gapped Ubuntu box, download the wheels on a connected machine first
+# (`pip download -r controller/requirements-extra.txt -d wheels/`) and install from that folder.
+
+# HEIC phone photos for avatar builds (catalog.normalize_photo), added 2026-09-29
+pillow-heif==1.8.0
+# PDF text for course materials converted to Markdown (materials converter), added 2026-09-29, Pat approved
+pypdf==6.19.0

@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "type": "pixel",
+  "avatar_id": "duke-dog-pixel",
+  "template": "dog",
+  "style": "gb",
+  "native": {
+    "w": 64,
+    "h": 64
+  },
+  "scale_hint": 6,
+  "fps": 10,
+  "frames": {
+    "neutral": {
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "blink": "blink"
+    },
+    "blink": {
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "breathe": {
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "blink": "breathe_blink"
+    },
+    "breathe_blink": {
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "talk_open": {
+      "x": 256,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "talk_mid": {
+      "x": 320,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "smile": {
+      "x": 384,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "blink": "blink"
+    },
+    "happy": {
+      "x": 448,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "happy_open": {
+      "x": 0,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "surprised": {
+      "x": 64,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "think_0": {
+      "x": 128,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "blink": "think_blink"
+    },
+    "think_1": {
+      "x": 192,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "think_2": {
+      "x": 256,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "think_3": {
+      "x": 320,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "think_blink": {
+      "x": 384,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "wave_1": {
+      "x": 448,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "wave_2": {
+      "x": 0,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_1": {
+      "x": 64,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_2": {
+      "x": 128,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "tilt": {
+      "x": 192,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "blink": "tilt_blink"
+    },
+    "tilt_blink": {
+      "x": 256,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "look_l": {
+      "x": 320,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "look_r": {
+      "x": 384,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "nod": {
+      "x": 448,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "listen": {
+      "x": 0,
+      "y": 192,
+      "w": 64,
+      "h": 64,
+      "blink": "listen_blink"
+    },
+    "listen_blink": {
+      "x": 64,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "shadow": {
+      "x": 128,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    }
+  },
+  "neutral": "neutral",
+  "shadow": "shadow",
+  "squash_band": [
+    40,
+    56
+  ],
+  "moves": {
+    "idle": {
+      "loop": true,
+      "blinks": true,
+      "description": "Stand still and breathe calmly, blinking now and then. The neutral default.",
+      "keys": [
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 600
+        },
+        {
+          "frame": "breathe",
+          "dx": 0,
+          "dy": 0,
+          "ms": 600
+        }
+      ]
+    },
+    "talk": {
+      "loop": true,
+      "description": "Talking: a quick one-pixel shake while the mouth opens and closes. Plays while the voice is heard.",
+      "keys": [
+        {
+          "frame": "talk_open",
+          "dx": 1,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "talk_mid",
+          "dx": -1,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "talk_open",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 1,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "talk_open",
+          "dx": -1,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "talk_mid",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        }
+      ]
+    },
+    "nod": {
+      "description": "A small nod, acknowledging that the student has finished and the conversation moves on.",
+      "keys": [
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "nod",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        },
+        {
+          "frame": "nod",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        }
+      ]
+    },
+    "hop": {
+      "description": "One small neutral hop in place, a light way to start a new part of the session.",
+      "keys": [
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80,
+          "sy": 0.92
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": -4,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80,
+          "sy": 0.94
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        }
+      ]
+    },
+    "happy_bounce": {
+      "description": "Happy eyes and two quick hops. Only for a friendly greeting at the opening or a warm goodbye at the closing.",
+      "keys": [
+        {
+          "frame": "happy",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80,
+          "sy": 0.92
+        },
+        {
+          "frame": "happy_open",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "happy_open",
+          "dx": 0,
+          "dy": -4,
+          "ms": 100
+        },
+        {
+          "frame": "happy",
+          "dx": 0,
+          "dy": -2,
+          "ms": 80
+        },
+        {
+          "frame": "happy",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80,
+          "sy": 0.94
+        },
+        {
+          "frame": "happy_open",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "happy_open",
+          "dx": 0,
+          "dy": -4,
+          "ms": 100
+        },
+        {
+          "frame": "happy",
+          "dx": 0,
+          "dy": -2,
+          "ms": 80
+        },
+        {
+          "frame": "happy",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        }
+      ]
+    },
+    "think": {
+      "loop": true,
+      "blinks": true,
+      "description": "Eyes up, hand on chin, three dots appear above the head. Pondering, or waiting while the next line is prepared.",
+      "keys": [
+        {
+          "frame": "think_0",
+          "dx": 0,
+          "dy": 0,
+          "ms": 250
+        },
+        {
+          "frame": "think_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 250
+        },
+        {
+          "frame": "think_2",
+          "dx": 0,
+          "dy": 0,
+          "ms": 250
+        },
+        {
+          "frame": "think_3",
+          "dx": 0,
+          "dy": 0,
+          "ms": 500
+        }
+      ]
+    },
+    "surprised": {
+      "description": "A small jump with wide eyes and an O mouth. Only when the session itself changes suddenly, never about an answer.",
+      "keys": [
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80
+        },
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": -2,
+          "ms": 100
+        },
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": -2,
+          "ms": 80
+        },
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": 0,
+          "ms": 80,
+          "sy": 0.95
+        },
+        {
+          "frame": "surprised",
+          "dx": 0,
+          "dy": 0,
+          "ms": 400
+        }
+      ]
+    },
+    "wave": {
+      "description": "Raise a hand and wave hello or goodbye. Fits greetings at the opening and farewells at the closing.",
+      "keys": [
+        {
+          "frame": "wave_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "wave_2",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "wave_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "wave_2",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        },
+        {
+          "frame": "wave_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 200
+        }
+      ]
+    },
+    "head_shake": {
+      "description": "A gentle side to side head turn, like saying no problem, let's move on.",
+      "keys": [
+        {
+          "frame": "look_l",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        },
+        {
+          "frame": "look_r",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        },
+        {
+          "frame": "look_l",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        },
+        {
+          "frame": "look_r",
+          "dx": 0,
+          "dy": 0,
+          "ms": 120
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 150
+        }
+      ]
+    },
+    "tilt": {
+      "description": "Tilt the head with a curious look, as if asking the question a different way.",
+      "keys": [
+        {
+          "frame": "tilt",
+          "dx": 0,
+          "dy": 0,
+          "ms": 500
+        },
+        {
+          "frame": "tilt_blink",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        },
+        {
+          "frame": "tilt",
+          "dx": 0,
+          "dy": 0,
+          "ms": 500
+        },
+        {
+          "frame": "neutral",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100
+        }
+      ]
+    },
+    "listen": {
+      "loop": true,
+      "blinks": true,
+      "description": "Lean in slightly and listen, blinking now and then, while the student answers.",
+      "keys": [
+        {
+          "frame": "listen",
+          "dx": 0,
+          "dy": 0,
+          "ms": 900
+        },
+        {
+          "frame": "listen",
+          "dx": 0,
+          "dy": 1,
+          "ms": 900
+        }
+      ]
+    },
+    "celebrate": {
+      "description": "Both arms up with a couple of hops. Only for the very end of the session, never about an answer.",
+      "keys": [
+        {
+          "frame": "celebrate_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100,
+          "sy": 0.92
+        },
+        {
+          "frame": "celebrate_2",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "celebrate_2",
+          "dx": 0,
+          "dy": -4,
+          "ms": 120
+        },
+        {
+          "frame": "celebrate_1",
+          "dx": 0,
+          "dy": -2,
+          "ms": 80
+        },
+        {
+          "frame": "celebrate_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 100,
+          "sy": 0.94
+        },
+        {
+          "frame": "celebrate_2",
+          "dx": 0,
+          "dy": -3,
+          "ms": 100
+        },
+        {
+          "frame": "celebrate_2",
+          "dx": 0,
+          "dy": -4,
+          "ms": 120
+        },
+        {
+          "frame": "celebrate_1",
+          "dx": 0,
+          "dy": -2,
+          "ms": 80
+        },
+        {
+          "frame": "celebrate_1",
+          "dx": 0,
+          "dy": 0,
+          "ms": 200
+        }
+      ]
+    }
+  },
+  "palette": [
+    "#0b091b",
+    "#18062e",
+    "#241c24",
+    "#282430",
+    "#2c005a",
+    "#2e2a3e",
+    "#35342e",
+    "#3f3944",
+    "#450084",
+    "#474651",
+    "#584222",
+    "#58566a",
+    "#5c222c",
+    "#666678",
+    "#702cac",
+    "#9292a0",
+    "#9e864c",
+    "#b2b2c2",
+    "#c0c0cc",
+    "#cbb677",
+    "#dadae2",
+    "#e27076",
+    "#eadaa0",
+    "#f2f2f6"
+  ],
+  "palette_size": 24,
+  "likeness": {
+    "source": "template",
+    "hair_style": "short",
+    "glasses": false,
+    "overrides": {
+      "colors": {}
+    }
+  },
+  "built": "2026-09-29T02:51:53+00:00",
+  "builder": "controller/make_pixel_avatar.py"
+}

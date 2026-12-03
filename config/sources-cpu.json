@@ -1,0 +1,82 @@
+{
+  "export_root": "",
+  "local_roots": [
+    {
+      "name": "Shared notes",
+      "path": "notes"
+    }
+  ],
+  "mac": {
+    "enabled": false,
+    "host": "",
+    "fixed_queries": [],
+    "commands": {},
+    "trigger_words": []
+  },
+  "web": {
+    "enabled": false,
+    "max_results": 3
+  },
+  "limits": {
+    "max_local_files_scanned": 2500,
+    "max_local_file_bytes": 500000,
+    "max_excerpt_chars": 2400,
+    "max_web_page_bytes": 500000,
+    "max_mac_output_chars": 60000
+  },
+  "retrieval": {
+    "enabled": false,
+    "endpoints": [
+      {
+        "name": "local",
+        "url": "http://127.0.0.1:38120"
+      }
+    ],
+    "search_timeout_seconds": 1.5,
+    "min_score": 0.7,
+    "max_context_chunks": 3,
+    "max_context_chars": 1800,
+    "auto_research": "relevant",
+    "research_score": 0.75,
+    "laptop_agent": {
+      "enabled": true,
+      "port": 38120,
+      "config": "config/retrieval-local.json",
+      "state_dir": "runtime/retrieval"
+    }
+  },
+  "conversation": {
+    "keep_alive": "20m",
+    "num_ctx": 8192,
+    "model": "llama3.2:latest"
+  },
+  "tts": {
+    "enabled": true,
+    "engine": "piper",
+    "model": "models/piper/en_US-lessac-medium.onnx",
+    "voice": "en_lessac"
+  },
+  "router": {
+    "abstain_below": 0.45,
+    "min_coverage": 0.5,
+    "permutations": 1
+  },
+  "interview": {
+    "backend_url": "http://127.0.0.1:38110",
+    "audio_transport": "browser"
+  },
+  "asr": {
+    "enabled": true,
+    "model": "base.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 1,
+    "language": "en"
+  },
+  "assist": {
+    "hosts": []
+  },
+  "moves": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "demo-exams--hold-no-follow-ups",
+  "title": "Oral exam: hold to answer, no follow-ups, no redos",
+  "mode": "oral_exam",
+  "sample": true,
+  "notes": "Invented, very easy questions for demos and recordings. Each one has one obvious answer, so anybody can answer out loud in a few seconds. Change or replace them in Question banks.",
+  "follow_up_policy": "none",
+  "max_follow_ups": 0,
+  "opening": "Hi, thanks for joining. I have a few very easy questions for you, one after another. Your professor does all of the grading.",
+  "closing": "That was the last question. Thank you. Your professor will review this session.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Colors",
+      "text": "What color is snow?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "White"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q2",
+      "topic": "Addition",
+      "text": "What is 5 plus 5?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "10 | ten"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q3",
+      "topic": "Days of the week",
+      "text": "What day comes before Friday?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Thursday"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q4",
+      "topic": "Animals",
+      "text": "How many legs does a spider have?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "8 | eight"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q5",
+      "topic": "Opposites",
+      "text": "What is the opposite of day?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "none",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Night"
+      ],
+      "difficulty": "intro"
+    }
+  ]
+}

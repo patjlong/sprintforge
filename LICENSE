@@ -1,0 +1,9 @@
+Copyright (c) 2026 the SprintForge team: Patrick Long, Brendan, Cac Cao, Joseph Fenuku,
+Rory Krajewski and Sam Rackley. All rights reserved.
+
+This repository is shared publicly so the work can be reviewed as a portfolio and course record.
+No license to copy, modify or redistribute the team's code is granted.
+
+Third-party code in upstream/, third_party/ and upstream/src/avatars/ stays under its own licenses
+(Apache-2.0 and MIT, see THIRD-PARTY-NOTICES.md), and nothing in this notice limits the rights those
+licenses give.

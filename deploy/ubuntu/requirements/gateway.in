@@ -1,0 +1,39 @@
+# venv-gateway on the box ($SF_HOME/venvs/gateway), CPU only: controller/gateway.py and the modules it loads,
+# plus edge.py, sfctl.py and governor.py (CONTRACT.md section 2). Added 2026-10-13, re-checked 2026-10-14.
+# Target: CPython 3.11, linux x86_64, manylinux_2_28 or older. Locked from PyPI only; no CUDA wheels here.
+# Pins are what the 2026-10-13 verifiers found; the lock re-checks them when the wheelhouse is built.
+
+# Kokoro-82M voice (gateway.py load_tts); kokoro-onnx pulls phonemizer and espeakng-loader and wants numpy>=2
+onnxruntime==1.27.0
+kokoro-onnx==0.6.1
+# faster-whisper ASR on CPU int8 (asr_engines.py); it decodes audio with PyAV (av) through ctranslate2
+faster-whisper==1.2.1
+ctranslate2
+numpy
+av
+
+# catalog.py (avatar photos, HEIC) and materials_md.py (pypdf, fitz = PyMuPDF, AGPL-3.0: credit it in the docs)
+pillow
+pillow-heif
+pypdf
+pymupdf
+
+# edge.py (aiohttp HTTPS server and proxy; yarl comes with aiohttp), tls_ca.py (local CA),
+# governor.py (pynvml from nvidia-ml-py, when importable)
+aiohttp
+cryptography
+nvidia-ml-py
+
+# Flagged upgrade (plan model stack): Parakeet TDT 0.6B v2 through onnx-asr on CPU (asr_engines.py). Unpinned
+# until the lock is compiled; it shares onnxruntime with Kokoro. The [hub] extra (huggingface-hub) is there
+# because asr_engines.py calls onnx_asr.load_vad("silero") without a path, which resolves the Silero VAD by
+# repo id (from the HF cache on the box, HF_HUB_OFFLINE=1). Parakeet itself loads from a local path.
+onnx-asr[hub]
+
+# Import check, 2026-10-14 (ast walk over the controller/*.py files the export ships, minus the avatar
+# builders, which run on the backend venv): aiohttp, yarl, cryptography, faster_whisper, fitz, kokoro_onnx,
+# numpy, onnx_asr, onnxruntime, PIL, pillow_heif, pynvml and pypdf, all covered above. sfctl.py and the rest
+# of governor.py are stdlib only. controller/pixel_likeness.py imports cv2, but only make_pixel_avatar.py
+# (backend venv) loads it, so there is no OpenCV here.
+# Uncertain until the lock runs: that onnxruntime 1.27.0 and kokoro-onnx 0.6.1 both publish cp311
+# manylinux_2_28-or-older wheels, and which phonemizer build kokoro-onnx 0.6.1 resolves to.

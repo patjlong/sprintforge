@@ -1,0 +1,33 @@
+# SprintForge gateway on 127.0.0.1:38100 (controller/gateway.py, CPU only). User unit.
+# Template: sfsetup fills in the placeholders. Each start gets its own run folder (--session-dir) under
+# $SF_DATA_DIR/gateway-runs/<utc>, as the laptop launcher does. It is kept out of $SF_DATA_DIR/sessions,
+# which holds the interview sessions, so a run folder is never mistaken for one. Never enabled at boot.
+# SF_PROFILE=box is the default here; the env file wins (laptop8g in the Docker test).
+# Output goes to the user journal: sfctl logs <unit>.
+[Unit]
+Description=SprintForge gateway (127.0.0.1:38100)
+PartOf=sprintforge.target
+# every failure runs sf-diag@, a crash bundle for the laptop (contract 10f); systemd 255 triggers OnFailure= on
+# each one, also when Restart= then restarts the unit, and diag makes at most one bundle per unit a minute
+OnFailure=sf-diag@%n.service
+# a unit that cannot start (for example another team took its port) stops restarting after 5 starts in 10 minutes
+# and stays failed (start-limit-hit); its OnFailure= crash bundle then names the cause (council 2026-10-19). The limit
+# also counts manual starts: after 5 starts in 10 minutes run systemctl --user reset-failed, then sfctl start.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+After=sf-ollama.service sf-backend.service
+
+[Service]
+Type=exec
+Environment=SF_PROFILE=box
+EnvironmentFile=@SF_HOME@/env
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=@SF_HOME@/app/current
+ExecStart=/bin/sh -c 'exec @SF_HOME@/venvs/gateway/bin/python controller/gateway.py --port 38100 --session-dir "${SF_DATA_DIR}/gateway-runs/$$(date -u +%%Y%%m%%dT%%H%%M%%SZ)"'
+# Restart=always, not on-failure: systemd counts a SIGTERM from outside (a kill, a tool) as a clean stop, so
+# on-failure never brought the service back and it went down silently. sfctl stop uses systemctl stop, which never
+# triggers a restart. An outside SIGTERM now restarts the unit but is not a "failure", so it leaves no crash bundle.
+Restart=always
+RestartSec=3
+TimeoutStartSec=120
+TimeoutStopSec=30

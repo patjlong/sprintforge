@@ -1,0 +1,36 @@
+# SprintForge edge (controller/edge.py): the only LAN listener, HTTPS on SF_EDGE_PORT, plus the kiosk's
+# plain HTTP on 127.0.0.1:SF_KIOSK_PORT (contract sections 3 and 9). User unit. Both ports come from the
+# EnvironmentFile below (sfsetup writes 8600 and 8699 for the box, the team range since 2026-11-09); edge.py reads
+# them itself, so ExecStart names no port and a unit rendered before 2026-11-09 keeps working.
+# Template: sfsetup fills in the placeholders. ExecStartPre issues a new leaf certificate at every start
+# for the hostname, localhost, SF_LAN_IP and 127.0.0.1, and ONLY a leaf: it never creates or replaces the
+# CA. When the CA is missing, expired or does not cover the address, it fails and the journal says to run
+# sfctl start (the only command that may make a new CA, contract 10e). Never enabled at boot.
+# Output goes to the user journal: sfctl logs <unit>.
+[Unit]
+Description=SprintForge edge (HTTPS on the LAN, kiosk HTTP on 127.0.0.1; ports from SF_EDGE_PORT and SF_KIOSK_PORT)
+PartOf=sprintforge.target
+# every failure runs sf-diag@, a crash bundle for the laptop (contract 10f); systemd 255 triggers OnFailure= on
+# each one, also when Restart= then restarts the unit, and diag makes at most one bundle per unit a minute
+OnFailure=sf-diag@%n.service
+# a unit that cannot start (for example another team took its port) stops restarting after 5 starts in 10 minutes
+# and stays failed (start-limit-hit); its OnFailure= crash bundle then names the cause (council 2026-10-19). The limit
+# also counts manual starts: after 5 starts in 10 minutes run systemctl --user reset-failed, then sfctl start.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+After=sf-gateway.service sf-backend.service
+
+[Service]
+Type=exec
+EnvironmentFile=@SF_HOME@/env
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=@SF_HOME@/app/current
+ExecStartPre=-@SF_HOME@/venvs/gateway/bin/python controller/tls_ca.py leaf
+ExecStart=@SF_HOME@/venvs/gateway/bin/python controller/edge.py
+# Restart=always, not on-failure: systemd counts a SIGTERM from outside (a kill, a tool) as a clean stop, so
+# on-failure never brought the service back and it went down silently. sfctl stop uses systemctl stop, which never
+# triggers a restart. An outside SIGTERM now restarts the unit but is not a "failure", so it leaves no crash bundle.
+Restart=always
+RestartSec=3
+TimeoutStartSec=60
+TimeoutStopSec=15

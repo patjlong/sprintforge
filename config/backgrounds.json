@@ -1,0 +1,32 @@
+{
+  "backgrounds": [
+    {
+      "id": "exam-room",
+      "name": "Exam room",
+      "kind": "preset",
+      "image": "config/backgrounds/exam-room.jpg",
+      "description": "A quiet painted classroom wall with wood panelling, a clock and a whiteboard. Drawn in code (controller/make_exam_backgrounds.py), softly out of focus."
+    },
+    {
+      "id": "lecture-hall",
+      "name": "Lecture hall",
+      "kind": "preset",
+      "image": "config/backgrounds/lecture-hall.jpg",
+      "description": "Rows of seats, a green board and warm ceiling lights. Drawn in code, softly out of focus."
+    },
+    {
+      "id": "faculty-office",
+      "name": "Faculty office",
+      "kind": "preset",
+      "image": "config/backgrounds/faculty-office.jpg",
+      "description": "Bookshelves either side of a window and a desk-lamp glow. Drawn in code, softly out of focus."
+    },
+    {
+      "id": "purple-gold-studio",
+      "name": "Purple and gold studio",
+      "kind": "preset",
+      "image": "config/backgrounds/purple-gold-studio.jpg",
+      "description": "A seamless purple backdrop with a gold rim light and soft bokeh. No logos."
+    }
+  ]
+}

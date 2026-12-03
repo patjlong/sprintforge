@@ -1,0 +1,1093 @@
+{
+  "schema": 1,
+  "updated": "2026-10-14",
+  "about": "Every artifact the Sprint 2 plan needs that does not come from the laptop's own caches (kokoro, wav2lip, s3fd, faster-whisper and llama3.2 do; see build_usb.py LOCAL_MODELS). Pat approved the downloads on 2026-10-13 and most are fetched. 'staged' says where a fetched file sits in the staging tree (SF_STAGE_DIR, default <dev root>/../sf-stage): 'dir' is the fetched folder, 'files' the globs taken from it, 'base' a sub-folder that maps onto the destination, 'exclude' globs left out, 'sums' + 'sums_name' a published checksum list to verify against, and 'hf_cache' true when the stick keeps the Hugging Face cache layout (snapshots/<revision>/ + refs/main). Hugging Face files are verified on copy against the etags in <dir>/.cache/huggingface/download (sha256 for LFS files, git blob sha1 for small files). 'staged': null means NOT fetched yet; each of those still needs Pat's yes. Nothing in this repo fetches anything. 'item' is the setup/manifest.json item the file lands in (null = never on the stick). 'destination' is a stick path (payload/...), 'dev:' a path in the dev tree, or 'laptop:' a build-only path. 'target' is where setup puts it, relative to $SF_HOME. 'sha256' is the published (or, where none is published, the staging-time) sha256 of a one-file artifact. Print the table with: py -3.12 deploy/ubuntu/build_usb.py downloads",
+  "artifacts": [
+    {
+      "id": "musetalk-unet",
+      "item": "model-musetalk-v15",
+      "what": "MuseTalk 1.5 UNet weights (live MuseTalk upgrade; also renders the bank clips on the laptop)",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "TMElyralab/MuseTalk",
+        "files": [
+          "musetalkV15/unet.pth"
+        ],
+        "revision": "2bcb936e2fddb4d86db4c62fd45b387d0c061571"
+      },
+      "url": "https://huggingface.co/TMElyralab/MuseTalk/resolve/2bcb936e2fddb4d86db4c62fd45b387d0c061571/musetalkV15/unet.pth",
+      "size": "3400074924 bytes (3.2 GiB)",
+      "license": "MIT (code); model card allows academic and commercial use",
+      "staged": {
+        "dir": "dl/hf/TMElyralab__MuseTalk",
+        "files": [
+          "musetalkV15/unet.pth"
+        ],
+        "base": "musetalkV15"
+      },
+      "destination": "payload/models/upstream/musetalk/musetalkV15/",
+      "target": "models/upstream/musetalk/musetalkV15",
+      "sha256": "7ebf6c98c181e20838e4c0054e96e944ac60d5d692cc01db42839fe11b787007",
+      "notes": "Read by src/avatars/musetalk/utils/utils.py load_all_model (models/musetalk/musetalkV15/unet.pth under upstream/). A pickle checkpoint: torch.load it only in the backend. No hf-mirror (2026-07-22 audit rules).",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 3400074924,
+        "revision": "2bcb936e2fddb4d86db4c62fd45b387d0c061571",
+        "files": [
+          {
+            "path": "dl/hf/TMElyralab__MuseTalk/musetalkV15/unet.pth",
+            "bytes": 3400074924,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "musetalk-config",
+      "item": "model-musetalk-v15",
+      "what": "MuseTalk 1.5 UNet config",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "TMElyralab/MuseTalk",
+        "files": [
+          "musetalkV15/musetalk.json"
+        ],
+        "revision": "2bcb936e2fddb4d86db4c62fd45b387d0c061571"
+      },
+      "url": "https://huggingface.co/TMElyralab/MuseTalk/resolve/2bcb936e2fddb4d86db4c62fd45b387d0c061571/musetalkV15/musetalk.json",
+      "size": "748 bytes",
+      "license": "MIT",
+      "staged": {
+        "dir": "dl/hf/TMElyralab__MuseTalk",
+        "files": [
+          "musetalkV15/musetalk.json"
+        ],
+        "base": "musetalkV15"
+      },
+      "destination": "payload/models/upstream/musetalk/musetalkV15/",
+      "target": "models/upstream/musetalk/musetalkV15",
+      "sha256": null,
+      "notes": "Read by load_all_model as models/musetalk/musetalkV15/musetalk.json. A git file, so Hugging Face publishes its git blob sha1 (b822db87...), which the copy checks.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 748,
+        "revision": "2bcb936e2fddb4d86db4c62fd45b387d0c061571",
+        "files": [
+          {
+            "path": "dl/hf/TMElyralab__MuseTalk/musetalkV15/musetalk.json",
+            "bytes": 748,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sd-vae-ft-mse",
+      "item": "model-sd-vae",
+      "what": "Stable Diffusion VAE ft-MSE used by MuseTalk (config + safetensors)",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "stabilityai/sd-vae-ft-mse",
+        "files": [
+          "config.json",
+          "diffusion_pytorch_model.safetensors"
+        ],
+        "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+      },
+      "url": "https://huggingface.co/stabilityai/sd-vae-ft-mse/tree/31f26fdeee1355a5c34592e401dd41e45d25a493",
+      "size": "334643823 bytes (319 MiB)",
+      "license": "MIT",
+      "staged": {
+        "dir": "dl/hf/stabilityai__sd-vae-ft-mse",
+        "files": [
+          "config.json",
+          "diffusion_pytorch_model.safetensors"
+        ]
+      },
+      "destination": "payload/models/upstream/sd-vae/",
+      "target": "models/upstream/sd-vae",
+      "sha256": null,
+      "notes": "load_all_model reads models/sd-vae (vae_type default). Safetensors only, no .bin pickle.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 334643823,
+        "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+        "files": [
+          {
+            "path": "dl/hf/stabilityai__sd-vae-ft-mse/config.json",
+            "bytes": 547,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/stabilityai__sd-vae-ft-mse/diffusion_pytorch_model.safetensors",
+            "bytes": 334643276,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "whisper-tiny",
+      "item": "model-musetalk-whisper",
+      "what": "openai/whisper-tiny for MuseTalk audio features (WhisperModel + AutoFeatureExtractor from a folder)",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "openai/whisper-tiny",
+        "files": [
+          "config.json",
+          "preprocessor_config.json",
+          "generation_config.json",
+          "model.safetensors"
+        ],
+        "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"
+      },
+      "url": "https://huggingface.co/openai/whisper-tiny/tree/169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "size": "151252392 bytes for the 4 shipped files (the tokenizer files are staged but not needed)",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/openai__whisper-tiny",
+        "files": [
+          "config.json",
+          "preprocessor_config.json",
+          "generation_config.json",
+          "model.safetensors"
+        ]
+      },
+      "destination": "payload/models/upstream/musetalk/whisper/",
+      "target": "models/upstream/musetalk/whisper",
+      "sha256": null,
+      "notes": "src/avatars/musetalk/avatar.py builds Audio2Feature(model_path='./models/musetalk/whisper'), which calls AutoFeatureExtractor.from_pretrained and WhisperModel.from_pretrained on that folder. Safetensors, not pytorch_model.bin.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 151252392,
+        "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+        "files": [
+          {
+            "path": "dl/hf/openai__whisper-tiny/config.json",
+            "bytes": 1983,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/openai__whisper-tiny/generation_config.json",
+            "bytes": 3747,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/openai__whisper-tiny/model.safetensors",
+            "bytes": 151061672,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/openai__whisper-tiny/preprocessor_config.json",
+            "bytes": 184990,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "musetalk-model-code",
+      "item": null,
+      "what": "MuseTalk models/unet.py and models/vae.py source (swallowed by the old upstream .gitignore 'models/')",
+      "kind": "code",
+      "tier": "upgrade",
+      "source": {
+        "type": "github",
+        "repo": "TMElyralab/MuseTalk",
+        "files": [
+          "musetalk/models/unet.py",
+          "musetalk/models/vae.py",
+          "LICENSE"
+        ],
+        "revision": "0a89dec45a0192b824e3cf4daf96c239440c5ed8"
+      },
+      "url": "https://github.com/TMElyralab/MuseTalk/tree/0a89dec45a0192b824e3cf4daf96c239440c5ed8/musetalk/models",
+      "size": "20532 bytes (unet.py 1686, vae.py 5419, LICENSE 13427)",
+      "license": "MIT (keep the header and the LICENSE, add a provenance line)",
+      "staged": {
+        "dir": "dl/github/musetalk-models",
+        "files": [
+          "unet.py",
+          "vae.py",
+          "LICENSE"
+        ]
+      },
+      "destination": "dev:upstream/src/avatars/musetalk/models/",
+      "target": null,
+      "sha256": null,
+      "notes": "The backend area vendors these into upstream/src/avatars/musetalk/models/; the app tar then carries them (export allowlist upstream/src/**). Staging-time sha256: unet.py 05d5dadf..., vae.py 6ecde3f4..., LICENSE 992ec5fd.... Needs diffusers, einops, accelerate (backend.in).",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 20532,
+        "note": "vendored into upstream/src/avatars/musetalk/models/ (backend area); ships inside the app tar",
+        "files": [
+          {
+            "path": "dl/github/musetalk-models/LICENSE",
+            "bytes": 13427,
+            "check": "sha256 992ec5fd1dd4964cfa003665196cd0c0c10a7a5aa10109991e964eebd2c7f116 starts with the staging-time prefix in notes"
+          },
+          {
+            "path": "dl/github/musetalk-models/unet.py",
+            "bytes": 1686,
+            "check": "sha256 05d5dadfde2e726b61d8387a4876336d4dcacc696636e8dcfec69863ce819256 starts with the staging-time prefix in notes"
+          },
+          {
+            "path": "dl/github/musetalk-models/vae.py",
+            "bytes": 5419,
+            "check": "sha256 6ecde3f4417178d8a9de5ed6045e2a4832efa65189b10b0672cab68efe529d32 starts with the staging-time prefix in notes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ollama-runtime",
+      "item": "ollama-runtime",
+      "what": "Ollama v0.40.3 for linux amd64 (re-packed from .tar.zst to .tar.gz so the box needs no zstd)",
+      "kind": "ollama-runtime",
+      "tier": "floor",
+      "source": {
+        "type": "github-release",
+        "repo": "ollama/ollama",
+        "tag": "v0.40.3",
+        "files": [
+          "ollama-linux-amd64.tar.zst"
+        ]
+      },
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.3/ollama-linux-amd64.tar.zst",
+      "size": "1437349190 bytes as .tar.zst (2.1 GiB unpacked, 65 entries)",
+      "license": "MIT",
+      "staged": {
+        "dir": "dl/github",
+        "files": [
+          "ollama-linux-amd64-v0.40.3.tar.zst"
+        ],
+        "sums": "dl/github/ollama-v0.40.3-sha256sum.txt",
+        "sums_name": "ollama-linux-amd64.tar.zst"
+      },
+      "destination": "payload/ollama/runtime/ollama-linux-amd64.tar.gz",
+      "target": "ollama/0.40.3",
+      "sha256": "ce6f8b671a699bf1ebafb28d60dbbabf4f37b30b499145fa308a8ba72de021d6",
+      "notes": "sha256 is the release's sha256sum.txt entry for the .tar.zst; the re-packed .tar.gz gets its own hash in setup/manifest.json. The first fetch ended short (curl 18) and was re-fetched; the staged file matches the published sum. Never run Ollama's install.sh. build_usb.py ollama re-packs it.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 1437349190,
+        "files": [
+          {
+            "path": "dl/github/ollama-linux-amd64-v0.40.3.tar.zst",
+            "bytes": 1437349190,
+            "check": "sha256 matches the published sums file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ollama-qwen3-4b-instruct",
+      "item": "ollama-model-qwen3-4b-instruct-2507-q4_K_M",
+      "what": "qwen3:4b-instruct-2507-q4_K_M (router and follow-ups upgrade, non-thinking)",
+      "kind": "ollama-model",
+      "tier": "upgrade",
+      "source": {
+        "type": "ollama",
+        "tag": "qwen3:4b-instruct-2507-q4_K_M"
+      },
+      "url": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M",
+      "size": "about 2.5 GB, verify at download",
+      "license": "Apache-2.0",
+      "staged": null,
+      "download_to": "laptop:deploy/ubuntu/build/ollama-models/",
+      "destination": "payload/ollama/models/",
+      "target": "ollama/models",
+      "sha256": null,
+      "notes": "NOT fetched yet (the laptop store has only llama3.2 and nomic-embed-text). Pull it with the staged v0.40.3 binary into a clean OLLAMA_MODELS (build/ollama-models), never the laptop's own store. Only goes live if it scores 19/24 or better on controller/router_eval.json.",
+      "fetched": {
+        "status": "pending",
+        "why": "not pulled yet: pull with the staged v0.40.3 binary into build/ollama-models (needs Pat's yes)"
+      }
+    },
+    {
+      "id": "python-standalone-3.11",
+      "item": "tool-python",
+      "what": "python-build-standalone CPython 3.11.17 install_only for x86_64 linux (gnu), release 20261009",
+      "kind": "tool",
+      "tier": "floor",
+      "source": {
+        "type": "github-release",
+        "repo": "astral-sh/python-build-standalone",
+        "tag": "20261009",
+        "files": [
+          "cpython-3.11.17+20261009-x86_64-unknown-linux-gnu-install_only.tar.gz"
+        ]
+      },
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.11.17%2B20261009-x86_64-unknown-linux-gnu-install_only.tar.gz",
+      "size": "48949967 bytes",
+      "license": "PSF-2.0 (CPython) plus the bundled library licenses listed in the archive",
+      "staged": {
+        "dir": "dl/github",
+        "files": [
+          "cpython-3.11.17+20261009-x86_64-unknown-linux-gnu-install_only.tar.gz"
+        ],
+        "sums": "dl/github/pbs-SHA256SUMS"
+      },
+      "destination": "payload/tools/python/",
+      "target": "tools/python",
+      "sha256": "035b0ccfe7f3d38ab3ddab505290d200c6a265b95fbd5fac76c358751d6bb6a8",
+      "notes": "Extracted on the SSD by setup, never on the stick. The same tarball builds docker/build.Dockerfile. Checked on 2026-10-14: python3.11 and pip run from it in WSL Ubuntu-24.04.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 48949967,
+        "files": [
+          {
+            "path": "dl/github/cpython-3.11.17+20261009-x86_64-unknown-linux-gnu-install_only.tar.gz",
+            "bytes": 48949967,
+            "check": "sha256 matches the published sums file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uv-linux",
+      "item": "tool-uv",
+      "what": "uv 0.13.0 for x86_64 linux (gnu)",
+      "kind": "tool",
+      "tier": "floor",
+      "source": {
+        "type": "github-release",
+        "repo": "astral-sh/uv",
+        "tag": "0.13.0",
+        "files": [
+          "uv-x86_64-unknown-linux-gnu.tar.gz"
+        ]
+      },
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "size": "17380567 bytes",
+      "license": "MIT OR Apache-2.0",
+      "staged": {
+        "dir": "dl/github",
+        "files": [
+          "uv-x86_64-unknown-linux-gnu.tar.gz"
+        ],
+        "sums": "dl/github/uv-x86_64-unknown-linux-gnu.tar.gz.sha256"
+      },
+      "destination": "payload/tools/uv/",
+      "target": "tools/uv",
+      "sha256": "1468ebd5a5541121837c5a2817b9972ba6090fa6caa3d142620850a47fb75154",
+      "notes": "Installs the venvs offline: uv pip install --no-index --find-links payload/wheels/<venv>. Checked on 2026-10-14: runs in WSL Ubuntu-24.04 and lists x86_64-manylinux_2_35 (jammy) as a target.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 17380567,
+        "files": [
+          {
+            "path": "dl/github/uv-x86_64-unknown-linux-gnu.tar.gz",
+            "bytes": 17380567,
+            "check": "sha256 matches the published sums file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheelhouse-backend",
+      "item": "wheels-backend",
+      "what": "cp311 manylinux wheels for venv-backend (torch 2.9.1+cu128 and the CUDA runtime wheels)",
+      "kind": "wheelhouse",
+      "tier": "floor",
+      "source": {
+        "type": "pip",
+        "lock": "deploy/ubuntu/build/locks/backend.txt",
+        "index_url": "https://pypi.org/simple",
+        "extra_index_url": "https://download.pytorch.org/whl/cu128"
+      },
+      "url": "https://download.pytorch.org/whl/cu128",
+      "size": "several GB with the nvidia-* wheels, verify at download",
+      "license": "per package (torch BSD-3-Clause; NVIDIA CUDA wheels under the NVIDIA EULA)",
+      "staged": null,
+      "destination": "payload/wheels/backend/",
+      "target": "venvs/backend",
+      "sha256": null,
+      "notes": "NOT fetched yet. build_usb.py wheels: a hashed uv lock for CPython 3.11 x86_64-manylinux_2_28, then host pip downloads the binary wheels (--platform manylinux_2_28_x86_64 and every older manylinux tag); no Docker. Hashes come from the uv lock.",
+      "fetched": {
+        "status": "pending",
+        "why": "not downloaded yet: build_usb.py wheels (uv lock + host pip download), needs Pat's yes"
+      }
+    },
+    {
+      "id": "wheelhouse-gateway",
+      "item": "wheels-gateway",
+      "what": "cp311 manylinux wheels for venv-gateway (CPU only)",
+      "kind": "wheelhouse",
+      "tier": "floor",
+      "source": {
+        "type": "pip",
+        "lock": "deploy/ubuntu/build/locks/gateway.txt",
+        "index_url": "https://pypi.org/simple"
+      },
+      "url": "https://pypi.org/simple",
+      "size": "about 300 MB, verify at download",
+      "license": "per package (all permissive; PyMuPDF is AGPL-3.0, already used on the laptop, note it in the docs)",
+      "staged": null,
+      "destination": "payload/wheels/gateway/",
+      "target": "venvs/gateway",
+      "sha256": null,
+      "notes": "NOT fetched yet. build_usb.py wheels: a hashed uv lock for CPython 3.11 x86_64-manylinux_2_28, then host pip downloads the binary wheels (--platform manylinux_2_28_x86_64 and every older manylinux tag); no Docker.",
+      "fetched": {
+        "status": "pending",
+        "why": "not downloaded yet: build_usb.py wheels, needs Pat's yes"
+      }
+    },
+    {
+      "id": "wheelhouse-tts",
+      "item": "wheels-tts",
+      "what": "cp311 manylinux wheels for venv-tts (torch 2.9.1+cu128, transformers 5.15.1, faster-qwen3-tts 0.5.4)",
+      "kind": "wheelhouse",
+      "tier": "upgrade",
+      "source": {
+        "type": "pip",
+        "lock": "deploy/ubuntu/build/locks/tts.txt",
+        "index_url": "https://pypi.org/simple",
+        "extra_index_url": "https://download.pytorch.org/whl/cu128"
+      },
+      "url": "https://download.pytorch.org/whl/cu128",
+      "size": "several GB, mostly shared CUDA wheels, verify at download",
+      "license": "per package",
+      "staged": null,
+      "destination": "payload/wheels/tts/",
+      "target": "venvs/tts",
+      "sha256": null,
+      "notes": "NOT fetched yet. build_usb.py wheels: a hashed uv lock for CPython 3.11 x86_64-manylinux_2_28, then host pip downloads the binary wheels (--platform manylinux_2_28_x86_64 and every older manylinux tag); no Docker.",
+      "fetched": {
+        "status": "pending",
+        "why": "not downloaded yet: build_usb.py wheels, needs Pat's yes"
+      }
+    },
+    {
+      "id": "qwen3-tts-customvoice",
+      "item": "model-qwen3-tts",
+      "what": "Qwen3-TTS-12Hz-0.6B-CustomVoice (voices Aiden and Ryan) with its speech_tokenizer, TTS upgrade",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "files": [
+          "*"
+        ],
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5"
+      },
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/tree/85e237c12c027371202489a0ec509ded67b5e4b5",
+      "size": "2498388392 bytes (2.3 GiB; model.safetensors 1.7 GiB, speech_tokenizer/model.safetensors 651 MiB)",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "files": [
+          "*"
+        ],
+        "exclude": [
+          ".gitattributes"
+        ],
+        "hf_cache": true
+      },
+      "destination": "payload/models/hf/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/",
+      "target": "home/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "sha256": null,
+      "notes": "Stored in Hugging Face cache layout (refs/main + snapshots/<rev>/, real files) so HF_HUB_OFFLINE=1 finds it by repo id, or by the snapshot folder as a path. The 12 Hz speech tokenizer is inside this repo (speech_tokenizer/), not a separate one.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 2498386873,
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "files": [
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/README.md",
+            "bytes": 3263,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/config.json",
+            "bytes": 4908,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/generation_config.json",
+            "bytes": 245,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/merges.txt",
+            "bytes": 1671839,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/model.safetensors",
+            "bytes": 1811626576,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/preprocessor_config.json",
+            "bytes": 127,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/tokenizer_config.json",
+            "bytes": 7344,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/vocab.json",
+            "bytes": 2776833,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/speech_tokenizer/config.json",
+            "bytes": 2336,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/speech_tokenizer/configuration.json",
+            "bytes": 76,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/speech_tokenizer/model.safetensors",
+            "bytes": 682293092,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/Qwen__Qwen3-TTS-12Hz-0.6B-CustomVoice/speech_tokenizer/preprocessor_config.json",
+            "bytes": 234,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parakeet-tdt-0.6b-v2-onnx",
+      "item": "model-parakeet-v2",
+      "what": "NVIDIA Parakeet TDT 0.6B v2 exported to ONNX for onnx-asr, int8 files (ASR upgrade, CPU)",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "istupakov/parakeet-tdt-0.6b-v2-onnx",
+        "files": [
+          "config.json",
+          "vocab.txt",
+          "encoder-model.int8.onnx",
+          "decoder_joint-model.int8.onnx",
+          "nemo128.onnx",
+          "README.md"
+        ],
+        "revision": "0bbb45a3365852604aef28b538a8f066f4ccaa85"
+      },
+      "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v2-onnx/tree/0bbb45a3365852604aef28b538a8f066f4ccaa85",
+      "size": "661332572 bytes for the int8 set (the fp32 encoder, 2.4 GB more, is staged but not shipped)",
+      "license": "CC-BY-4.0 (credit NVIDIA in the docs)",
+      "staged": {
+        "dir": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx",
+        "files": [
+          "config.json",
+          "vocab.txt",
+          "encoder-model.int8.onnx",
+          "decoder_joint-model.int8.onnx",
+          "nemo128.onnx",
+          "README.md"
+        ]
+      },
+      "destination": "payload/models/parakeet-tdt-0.6b-v2/",
+      "target": "models/parakeet-tdt-0.6b-v2",
+      "sha256": null,
+      "notes": "controller/asr_engines.py loads it with onnx_asr.load_model('nemo-parakeet-tdt-0.6b-v2', path, quantization='int8'); config/sources.box.json names the path models/parakeet-tdt-0.6b-v2 and quantization int8. Add the fp32 files only if the box config switches quantization off.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 661332572,
+        "revision": "0bbb45a3365852604aef28b538a8f066f4ccaa85",
+        "files": [
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/README.md",
+            "bytes": 1027,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/config.json",
+            "bytes": 97,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/decoder_joint-model.int8.onnx",
+            "bytes": 8998286,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/encoder-model.int8.onnx",
+            "bytes": 652184014,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/nemo128.onnx",
+            "bytes": 139764,
+            "check": "sha256 matches the Hugging Face etag"
+          },
+          {
+            "path": "dl/hf/istupakov__parakeet-tdt-0.6b-v2-onnx/vocab.txt",
+            "bytes": 9384,
+            "check": "git blob sha1 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "silero-vad-onnx",
+      "item": "model-silero-vad",
+      "what": "Silero VAD ONNX used with Parakeet through onnx-asr (named in the plan's ASR row)",
+      "kind": "model",
+      "tier": "upgrade",
+      "source": {
+        "type": "hf",
+        "repo": "onnx-community/silero-vad",
+        "files": [
+          "onnx/model.onnx"
+        ],
+        "revision": "e71cae966052b992a7eca6b17738916ce0eca4ec"
+      },
+      "url": "https://huggingface.co/onnx-community/silero-vad",
+      "size": "about 2 MB, verify at download",
+      "license": "MIT",
+      "staged": {
+        "dir": "dl/hf/onnx-community__silero-vad",
+        "files": [
+          "onnx/model.onnx"
+        ],
+        "hf_cache": true
+      },
+      "destination": "payload/models/hf/hub/models--onnx-community--silero-vad/",
+      "target": "home/.cache/huggingface/hub/models--onnx-community--silero-vad",
+      "sha256": null,
+      "notes": "NOT fetched yet. asr_engines.py calls onnx_asr.load_vad('silero') without a path, so onnx-asr looks it up by repo id; on the box (HF_HUB_OFFLINE=1) that only works from the Hugging Face cache layout. Confirm the repo and file onnx-asr asks for at download (uncertain). Without it the Parakeet upgrade cannot pass doctor offline.",
+      "fetched": {
+        "date": "2026-10-14",
+        "paths": [
+          "dl/hf/onnx-community__silero-vad/onnx/model.onnx"
+        ],
+        "bytes": 2243022,
+        "sha256": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
+        "how": "huggingface_hub at the pinned commit; approved with group E on 2026-10-13"
+      }
+    },
+    {
+      "id": "z-image-turbo-gguf",
+      "item": null,
+      "what": "Z-Image-Turbo GGUF Q4_K (Professor Duke portraits, laptop only)",
+      "kind": "model",
+      "tier": "persona",
+      "source": {
+        "type": "hf",
+        "repo": "leejet/Z-Image-Turbo-GGUF",
+        "files": [
+          "z_image_turbo-Q4_K.gguf"
+        ],
+        "revision": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085"
+      },
+      "url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/c61c0e422dc8b541b7548cf33a4ef8302b0f8085/z_image_turbo-Q4_K.gguf",
+      "size": "3864250304 bytes",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/leejet__Z-Image-Turbo-GGUF",
+        "files": [
+          "z_image_turbo-Q4_K.gguf"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/models/",
+      "target": null,
+      "sha256": "14b375ab4f226bc5378f68f37e899ef3c2242b8541e61e2bc1aff40976086fbd",
+      "notes": "Used from the staging tree by the persona work. Fallback model: RealVisXL V5.0 (not fetched).",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 3864250304,
+        "revision": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+        "files": [
+          {
+            "path": "dl/hf/leejet__Z-Image-Turbo-GGUF/z_image_turbo-Q4_K.gguf",
+            "bytes": 3864250304,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen3-4b-gguf-text-encoder",
+      "item": null,
+      "what": "Qwen3-4B GGUF Q4_K_M, the Z-Image text encoder for stable-diffusion.cpp (laptop only)",
+      "kind": "model",
+      "tier": "persona",
+      "source": {
+        "type": "hf",
+        "repo": "Qwen/Qwen3-4B-GGUF",
+        "files": [
+          "Qwen3-4B-Q4_K_M.gguf"
+        ],
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      },
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+      "size": "2497280256 bytes",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/Qwen__Qwen3-4B-GGUF",
+        "files": [
+          "Qwen3-4B-Q4_K_M.gguf"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/models/",
+      "target": null,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "notes": "Not the FP8 safetensors already in the laptop HF cache.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 2497280256,
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "files": [
+          {
+            "path": "dl/hf/Qwen__Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+            "bytes": 2497280256,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "z-image-vae",
+      "item": null,
+      "what": "Z-Image VAE (ae.safetensors) for stable-diffusion.cpp (laptop only)",
+      "kind": "model",
+      "tier": "persona",
+      "source": {
+        "type": "hf",
+        "repo": "Comfy-Org/z_image_turbo",
+        "files": [
+          "split_files/vae/ae.safetensors"
+        ],
+        "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5"
+      },
+      "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+      "size": "335304388 bytes",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/Comfy-Org__z_image_turbo",
+        "files": [
+          "split_files/vae/ae.safetensors"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/models/",
+      "target": null,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "notes": "",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 335304388,
+        "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+        "files": [
+          {
+            "path": "dl/hf/Comfy-Org__z_image_turbo/split_files/vae/ae.safetensors",
+            "bytes": 335304388,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stable-diffusion-cpp-win-cuda",
+      "item": null,
+      "what": "stable-diffusion.cpp Windows CUDA 12 x64 release (master-1d0a58a) plus its CUDA runtime zip (portrait generation, laptop only)",
+      "kind": "tool",
+      "tier": "persona",
+      "source": {
+        "type": "github-release",
+        "repo": "leejet/stable-diffusion.cpp",
+        "tag": "master-1d0a58a",
+        "files": [
+          "sd-master-1d0a58a-bin-win-cuda12-x64.zip",
+          "cudart-sd-bin-win-cu12-x64.zip"
+        ]
+      },
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases",
+      "size": "338016915 + 563452046 bytes",
+      "license": "MIT (the CUDA runtime DLLs are under the NVIDIA CUDA EULA)",
+      "staged": {
+        "dir": "dl/github",
+        "files": [
+          "sd-master-1d0a58a-bin-win-cuda12-x64.zip",
+          "cudart-sd-bin-win-cu12-x64.zip"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/sd-cpp/",
+      "target": null,
+      "sha256": null,
+      "notes": "No published sums. Staging-time sha256: sd zip 2f08572e143f0b15a764197ea937d219dd70f0cc7eefb30eb84c9dae6a7cba6d, cudart zip fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d. Already unzipped into its own folder, sf-stage/tools/sdcpp (sd-cli.exe); run it there with full paths.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 901468961,
+        "files": [
+          {
+            "path": "dl/github/cudart-sd-bin-win-cu12-x64.zip",
+            "bytes": 563452046,
+            "check": "sha256 matches the staging-time hash in notes"
+          },
+          {
+            "path": "dl/github/sd-master-1d0a58a-bin-win-cuda12-x64.zip",
+            "bytes": 338016915,
+            "check": "sha256 matches the staging-time hash in notes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "opencv-yunet",
+      "item": null,
+      "what": "OpenCV YuNet face detector (screens portrait candidates, laptop only)",
+      "kind": "model",
+      "tier": "persona",
+      "source": {
+        "type": "github",
+        "repo": "opencv/opencv_zoo",
+        "files": [
+          "models/face_detection_yunet/face_detection_yunet_2026may.onnx"
+        ]
+      },
+      "url": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+      "size": "229738 bytes",
+      "license": "MIT",
+      "staged": {
+        "dir": "dl/github/opencv",
+        "files": [
+          "face_detection_yunet_2026may.onnx"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/models/",
+      "target": null,
+      "sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+      "notes": "The 2026may build was fetched instead of the 2023mar one the plan named; it needs an OpenCV that reads it (check cv2.FaceDetectorYN on the laptop before the screen). sha256 computed at staging, no published sum.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 229738,
+        "files": [
+          {
+            "path": "dl/github/opencv/face_detection_yunet_2026may.onnx",
+            "bytes": 229738,
+            "check": "sha256 matches the hash recorded at staging"
+          }
+        ]
+      }
+    },
+    {
+      "id": "opencv-sface",
+      "item": null,
+      "what": "OpenCV SFace face recognizer (duplicate and similarity screen, laptop only)",
+      "kind": "model",
+      "tier": "persona",
+      "source": {
+        "type": "github",
+        "repo": "opencv/opencv_zoo",
+        "files": [
+          "models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+        ]
+      },
+      "url": "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface",
+      "size": "38696353 bytes",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/github/opencv",
+        "files": [
+          "face_recognition_sface_2021dec.onnx"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/persona/models/",
+      "target": null,
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "notes": "sha256 computed at staging, no published sum.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 38696353,
+        "files": [
+          {
+            "path": "dl/github/opencv/face_recognition_sface_2021dec.onnx",
+            "bytes": 38696353,
+            "check": "sha256 matches the hash recorded at staging"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dwpose",
+      "item": null,
+      "what": "DWPose dw-ll_ucoco_384.pth for MuseTalk avatar prep (laptop prep env only)",
+      "kind": "model",
+      "tier": "prep",
+      "source": {
+        "type": "hf",
+        "repo": "yzd-v/DWPose",
+        "files": [
+          "dw-ll_ucoco_384.pth"
+        ],
+        "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388"
+      },
+      "url": "https://huggingface.co/yzd-v/DWPose/resolve/1a7144101628d69ee7a3768d1ee3a094070dc388/dw-ll_ucoco_384.pth",
+      "size": "406878486 bytes",
+      "license": "Apache-2.0",
+      "staged": {
+        "dir": "dl/hf/yzd-v__DWPose",
+        "files": [
+          "dw-ll_ucoco_384.pth"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/prep/models/dwpose/",
+      "target": null,
+      "sha256": "0d9408b13cd863c4e95a149dd31232f88f2a12aa6cf8964ed74d7d97748c7a07",
+      "notes": "Pickle checkpoint: load only inside the prep container.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 406878486,
+        "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+        "files": [
+          {
+            "path": "dl/hf/yzd-v__DWPose/dw-ll_ucoco_384.pth",
+            "bytes": 406878486,
+            "check": "sha256 matches the Hugging Face etag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "face-parse-bisenet",
+      "item": null,
+      "what": "face-parsing BiSeNet 79999_iter.pth for MuseTalk blending (laptop prep env only)",
+      "kind": "model",
+      "tier": "prep",
+      "source": {
+        "type": "gdrive",
+        "repo": "zllrunning/face-parsing.PyTorch (the MuseTalk README link)",
+        "files": [
+          "79999_iter.pth"
+        ]
+      },
+      "url": "https://github.com/zllrunning/face-parsing.PyTorch",
+      "size": "about 53 MB, verify at download",
+      "license": "MIT",
+      "staged": null,
+      "destination": "laptop:deploy/ubuntu/build/prep/models/face-parse-bisent/",
+      "target": null,
+      "sha256": null,
+      "notes": "NOT fetched yet (not in the staging tree). MuseTalk's script uses gdown; no hf-mirror. Live MuseTalk on the box also blends with it: if live MuseTalk passes M1, this file moves to payload/models/upstream/face-parse-bisent/ as an upgrade item.",
+      "fetched": {
+        "status": "pending",
+        "why": "not fetched yet (Google Drive link in the MuseTalk README, no hf-mirror), needs Pat's yes"
+      }
+    },
+    {
+      "id": "resnet18-face-parse",
+      "item": null,
+      "what": "torchvision resnet18-5c106cde.pth backbone for face-parsing (laptop prep env only)",
+      "kind": "model",
+      "tier": "prep",
+      "source": {
+        "type": "url",
+        "files": [
+          "resnet18-5c106cde.pth"
+        ]
+      },
+      "url": "https://download.pytorch.org/models/resnet18-5c106cde.pth",
+      "size": "46827520 bytes",
+      "license": "BSD-3-Clause",
+      "staged": {
+        "dir": "dl/pytorch",
+        "files": [
+          "resnet18-5c106cde.pth"
+        ]
+      },
+      "destination": "laptop:deploy/ubuntu/build/prep/models/face-parse-bisent/",
+      "target": null,
+      "sha256": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+      "notes": "The sha256 starts with the 5c106cde in the file name, as torchvision publishes it. Same note as face-parse-bisenet for live MuseTalk.",
+      "fetched": {
+        "status": "fetched",
+        "checked": "2026-10-14",
+        "bytes": 46827520,
+        "files": [
+          {
+            "path": "dl/pytorch/resnet18-5c106cde.pth",
+            "bytes": 46827520,
+            "check": "sha256 matches the hash recorded at staging"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prep-env-wheels",
+      "item": null,
+      "what": "Prep env wheels, CPython 3.10: torch 2.0.1+cu118 (+ torchvision 0.15.2, torchaudio 2.0.2), mmengine, mmcv 2.0.1, mmdet 3.1.0, mmpose 1.1.0",
+      "kind": "wheelhouse",
+      "tier": "prep",
+      "source": {
+        "type": "pip",
+        "index_url": "https://pypi.org/simple",
+        "extra_index_url": "https://download.pytorch.org/whl/cu118",
+        "find_links": "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html"
+      },
+      "url": "https://download.pytorch.org/whl/cu118",
+      "size": "about 3 GB, verify at download",
+      "license": "BSD-3-Clause (torch); Apache-2.0 (OpenMMLab)",
+      "staged": null,
+      "destination": "laptop:deploy/ubuntu/build/prep/wheels/",
+      "target": null,
+      "sha256": null,
+      "notes": "NOT fetched yet. Docker prep env only (py3.10 + mmcv), and Docker is not usable on the laptop (2026-10-14): the prep route needs another home (WSL or a native py3.10 venv) before these are fetched. The box never needs mmcv. S3FD is already in the laptop torch cache.",
+      "fetched": {
+        "status": "pending",
+        "why": "not fetched yet; only for the laptop prep env, which needs Docker (not usable) or another route"
+      }
+    },
+    {
+      "id": "docker-ubuntu-jammy",
+      "item": null,
+      "what": "Docker base image ubuntu:22.04 for docker/build.Dockerfile and docker/test.Dockerfile",
+      "kind": "tool",
+      "tier": "optional",
+      "source": {
+        "type": "docker",
+        "image": "ubuntu:22.04"
+      },
+      "url": "https://hub.docker.com/_/ubuntu",
+      "size": "about 30 MB compressed",
+      "license": "Ubuntu image licensing (GPL and others per package)",
+      "staged": null,
+      "destination": "laptop:docker image store",
+      "target": null,
+      "sha256": null,
+      "notes": "NOT NEEDED (2026-10-14): Docker Desktop is not usable on the laptop and no build step requires it; docker/*.Dockerfile stay as optional references. A docker pull would be a download too.",
+      "fetched": {
+        "status": "not-needed",
+        "why": "not needed: Docker Desktop is not usable on the laptop and no build step requires it (2026-10-14)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# SprintForge box export allowlist, read by deploy/ubuntu/build_usb.py export (added 2026-10-13).
+# Only files matched here are copied from the dev tree into payload/app/sprintforge-<version>.tar.
+# One glob per line, relative to the dev root, forward slashes. "**" matches any depth, "*" stays
+# inside one folder. A line starting with "!" excludes, and excludes win over includes.
+# build_usb.py also has a built-in deny list this file cannot override: Windows launchers (*.ps1),
+# config_poc.yaml, runtime/, sessions/, assets/, archive/, model-download/, deploy/mini/, deploy/persona/
+# (laptop-only portrait tooling), models/, the private config files (sources.json, retrieval-laptop.json,
+# avatar-selection.json, avatar-candidates.json, instance.json, persona-cards.json), controller/tests/,
+# upstream/web/public/demo, pat_* and custom-jaxon-dart avatars, blocklists (config/brainstorm-blocklist.json),
+# keys, logs and caches. The scrub test then runs on the result (deploy/ubuntu/scrub.py, reviewed exceptions
+# in deploy/ubuntu/scrub_exceptions.txt). Checked 2026-10-14: 179 files, none of them private, and no shipped
+# controller module imports one that is left out here.
+
+# --- controller: runtime modules, including the Sprint 2 box modules (edge, sfctl, governor, ...) ---
+controller/*.py
+db/migrations/*.sql
+db/seed/sample.sql
+controller/router_eval.json
+# laptop-only tools: tests, the Windows asset wizard and fallback page, the demo fixture builder
+# (build_dist.py runs it from the dev tree), the host bench, and the note search agent and its mini push
+!controller/test_*.py
+!controller/asset_wizard.py
+!controller/fallback_ui.py
+!controller/build_demo_fixtures.py
+!controller/bench_hosts.py
+!controller/benchmark_cpu_*.py
+!controller/smoke_cpu_exam.py
+!controller/retrieval_agent.py
+!controller/push_corpus_to_mini.py
+
+# --- config: shipped samples and box settings only (sources.json and the other private files are denied) ---
+config/avatars.json
+config/backgrounds.json
+config/backgrounds/**
+config/courses.json
+config/models.json
+config/*.box.json
+config/*.sample.json
+config/samples/**
+config/question-banks/sample-oral-exam.json
+config/question-banks/sample-interview.json
+config/avatars/duke-dog.jpg
+config/avatars/shadow.svg
+config/avatars/duke-dog-pixel/**
+config/avatars/prof_duke*
+config/avatars/prof_duke*/**
+
+# --- upstream backend code (Kedreamix Linly-Talker-Stream, Apache-2.0) ---
+upstream/src/**
+# ER-NeRF and TalkingGaussian need compiled CUDA extensions the box never builds; the factory imports
+# them lazily, so leaving them out cannot break wav2lip or musetalk.
+!upstream/src/avatars/ernerf/**
+!upstream/src/avatars/talkinggaussian/**
+# The vendored openai-whisper copy under musetalk/whisper/whisper is dead code since audio2feature.py
+# stopped importing it (2026-10-13); MuseTalk features come from transformers' WhisperModel.
+!upstream/src/avatars/musetalk/whisper/whisper/**
+upstream/config/config_box.yaml
+upstream/LICENSE
+upstream/NOTICE
+
+# --- box deployment files that run from the release ---
+deploy/ubuntu/*.md
+deploy/ubuntu/systemd/**
+deploy/ubuntu/bin/**
+deploy/ubuntu/docs/**
+deploy/ubuntu/sfsetup/sprintforge.png
+# the three files graders run from ~/project (Server Guide V2), copied there by deploy/project/install.sh
+deploy/project/**

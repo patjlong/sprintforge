@@ -1,0 +1,43 @@
+{
+  "id": "sample-oral-exam",
+  "title": "Sample oral exam: systems analysis and design",
+  "mode": "oral_exam",
+  "sample": true,
+  "notes": "Invented stand-in questions for development and demos (SprintForge data-handling Rule 5). Replace with the professor's own bank. Never paste client course material into a hosted tool.",
+  "follow_up_policy": "one_per_question",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for joining. This is a practice oral exam. I'll ask you a few questions and sometimes a follow-up. Take your time and answer out loud. Your professor reviews your answers and does all of the grading. Here's the first question.",
+  "closing": "That was the last question. Thanks for your answers today. Your professor will review this session. You can close this window now.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Requirements",
+      "text": "What is the difference between a functional requirement and a nonfunctional requirement? Give me one example of each.",
+      "probe_hints": ["a concrete example from a real system", "how they would test the nonfunctional one"]
+    },
+    {
+      "id": "q2",
+      "topic": "Use cases",
+      "text": "What is a use case, and how is a use case diagram different from a written use case description?",
+      "probe_hints": ["actors and the system boundary", "what the written description adds, such as the normal flow and exceptions"]
+    },
+    {
+      "id": "q3",
+      "topic": "Requirements elicitation",
+      "text": "Suppose a client isn't sure what they want. Walk me through how you would gather their requirements.",
+      "probe_hints": ["which techniques they would use and why", "how they would confirm their understanding with the client"]
+    },
+    {
+      "id": "q4",
+      "topic": "Development approaches",
+      "text": "When would you choose an agile approach over a waterfall approach for a project?",
+      "probe_hints": ["how settled the requirements are", "a risk or downside of the approach they picked"]
+    },
+    {
+      "id": "q5",
+      "topic": "Behavioral modeling",
+      "text": "What does an activity diagram show, and when is it more useful than a use case diagram?",
+      "probe_hints": ["the flow of steps and decisions", "swimlanes and who is responsible for each step"]
+    }
+  ]
+}

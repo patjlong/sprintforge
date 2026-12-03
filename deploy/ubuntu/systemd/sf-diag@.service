@@ -1,0 +1,20 @@
+# SprintForge crash capture (contract 10f). User unit template, one instance per failed unit: every sf-*
+# service names it in OnFailure=sf-diag@%n.service, so when a unit fails,
+# systemd runs this with the failed unit's name as the instance. It makes a crash bundle in
+# ~/sprintforge/diag/pending (system facts, unit states, log tails, no secrets, no student text) and copies
+# everything pending to the stick when it is plugged in. At most one bundle per unit a minute. OnFailure= fires
+# on every failure, also one that Restart= then retries (seen on systemd 255, 2026-10-15), not only the last one.
+# Template: sfsetup fills in the placeholders. No [Install]: only OnFailure= ever starts it.
+# No EnvironmentFile=: the sfctl wrapper reads the SF_* values itself, and HOME stays the team's own, so
+# the bundle names the home folder as ~ and finds the stick by its label (under /run/media/<user>/SPRINTFORGE on
+# Ubuntu 26.04, /media/<user>/SPRINTFORGE on older releases).
+[Unit]
+Description=SprintForge crash bundle for %i
+
+[Service]
+Type=oneshot
+ExecStart=@SF_HOME@/bin/sfctl collect --crash %i
+# collect exits 5 when the bundle stays on the box because no stick is plugged in: the normal case during a
+# session, not a failure of this unit (the box-profile systemd run of 2026-10-15 left it "failed" every time)
+SuccessExitStatus=5
+TimeoutStartSec=180

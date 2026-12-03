@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SprintForge box update | 26 October 2026</title>
+<style>
+@page { size: Letter; margin: 0.55in 0.55in 0.6in; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #20212b; } }
+* { box-sizing: border-box; }
+html { background: #f5f3ef; }
+body { margin: 0; color: #20212b; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+main { max-width: 1120px; margin: 30px auto; padding: 38px 44px; background: #fff; border-top: 8px solid #CBB677; }
+.print-note { padding: 10px 14px; background: #f8f5ed; border-left: 5px solid #CBB677; font-size: 14px; }
+h1,h2,h3 { color: #450084; line-height: 1.18; break-after: avoid; }
+h1 { font-size: 34px; margin: 14px 0 16px; max-width: 900px; }
+h2 { font-size: 25px; margin: 32px 0 14px; border-bottom: 3px solid #CBB677; padding-bottom: 8px; }
+h3 { font-size: 19px; margin: 24px 0 12px; }
+p { margin: 10px 0 13px; orphans: 3; widows: 3; }
+a { color: #450084; text-decoration: underline; overflow-wrap: anywhere; }
+li { margin: 0 0 9px; padding-left: 3px; }
+ol { padding-left: 27px; }
+li::marker { color: #450084; font-weight: 700; }
+code { font: 0.93em/1.4 Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+pre { color: #20212b; background: #f8f5ed; border: 1px solid #d5d0c5; border-left: 5px solid #CBB677; padding: 13px 15px; margin: 12px 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+pre code { font-size: 15px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 17px 0 23px; font-size: 14px; line-height: 1.4; }
+th,td { border: 1px solid #b5a8c4; padding: 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f3eef9; color: #450084; font-weight: 700; }
+th:nth-child(1) { width: 17%; } th:nth-child(2) { width: 21%; } th:nth-child(3) { width: 38%; } th:nth-child(4) { width: 24%; }
+tbody tr:nth-child(even) { background: #faf8f4; }
+td code { display: inline; font-weight: 600; }
+.cmd-token { white-space: nowrap; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+footer { border-top: 3px solid #CBB677; padding-top: 12px; margin-top: 24px; font-size: 13px; }
+@media print {
+ html, body { background: #fff; }
+ body { font-size: 11pt; line-height: 1.36; }
+ main { margin: 0; padding: 0; max-width: none; border-top-width: 5pt; }
+ .print-note { display: none; }
+ h1 { font-size: 25pt; margin-top: 12pt; }
+ h2 { font-size: 18pt; margin-top: 22pt; }
+ h3 { font-size: 14pt; }
+ pre { padding: 9pt 10pt; margin: 9pt 0 12pt; }
+ pre code { font-size: 10.5pt; line-height: 1.35; }
+ table { font-size: 10pt; line-height: 1.32; }
+ td,th { padding: 7pt; }
+ td code { font-size: 10pt; }
+ p,li { orphans: 3; widows: 3; }
+ * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media screen and (max-width: 750px) {
+ main { margin: 0; padding: 24px 18px; }
+ table { font-size: 13px; }
+ td,th { padding: 6px; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="print-note">Print: Ctrl+P, US Letter, portrait, scale 100%, browser headers and footers off. All styles are included; no internet is needed to view this guide.</div>
+<h1 id="sprintforge-box-update-26-october-2026">SprintForge box update: 26 October 2026</h1>
+<p><strong>Today's operator: Joseph Fenuku, alone at 11:30. Pat is absent.</strong> Use your own AI assistant and commit identity. The same guide supports Brendan, Sam, Rory and Cac.</p>
+<p><strong>Read first:</strong> SPRINTFORGE now carries release <strong>2026.10.26-2</strong> from the October class integration. The earlier council findings for role isolation, draft recovery, visible startup, isolated self-test and setup/start exclusion are fixed in this source. Rollback reconciliation remains documented-only. Keep this playbook and verify the box with invented data. See <a href="BOX-REVIEW-2026-10-26.md">the dated review and current dispositions</a>.</p>
+<h2 id="do-this-first">Do this first</h2>
+<ol>
+<li>Log in to the team's Ubuntu desktop with the server administrator's password. Do not change it. Finish any exam. Joseph owns this setup; only one operator at a time.</li>
+<li>Open SPRINTFORGE in Files. Read <code>setup/manifest.json</code>. Require <code>app_version</code> <strong>2026.10.26-2</strong> and <code>commits.root</code> <strong>92a01ac44e5d9e55f9ab26fe40796aa06bc36fa6</strong>. Stop if they differ. Do not edit it.</li>
+<li>Use <strong>Save logs to USB</strong>. Close SprintForge windows. Stop this team's old station:</li>
+</ol>
+<pre><code class="language-bash">~/sprintforge/bin/sfctl stop
+</code></pre>
+<ol start="4">
+<li>Double-click <strong>Update SprintForge</strong> or <strong>Launch this</strong>. Read the plan, then confirm Install or type <code>y</code>. Keep the terminal and setup window open through the final result. Release -2 coordinates setup and Start with a shared lock; still allow only one operator and no concurrent app launches, Start, Restart, Fix or Rollback until setup ends.</li>
+<li>Record the final result, doctor and self-test. Require <strong>Complete</strong> for installation completion. Setup now opens the Student/Professor chooser after success. Alt+Tab back to inspect the final setup result before closing setup. For a failure or owner wait, use the playbook.</li>
+<li>Open a new terminal. Run these separately. Require the <strong>app</strong> line in Status to say <strong>2026.10.26-2</strong>.</li>
+</ol>
+<pre><code class="language-bash">sprintforge status
+sprintforge doctor
+sprintforge start
+sprintforge app
+</code></pre>
+<ol start="7">
+<li>In the chooser, pick <strong>Professor</strong>. Select an invented sample exam with at least three visible questions and <strong>Professor Duke</strong>, then Save. Open the main <strong>SprintForge</strong> icon again and pick <strong>Student</strong>. Direct Student/Professor shortcuts skip the chooser, as do <code>sprintforge app --student</code> and <code>sprintforge app --professor</code>. Open both roles as separate windows. There is no in-app role switch; reopening a role focuses its existing window without reloading the exam. Alt+Tab only between recordings because leaving Student during capture cancels that capture. Hear a question, record, redo, submit and finish. Check Live from the open Professor window and saved playback in Sessions.</li>
+<li>Use Feedback for problems, then <strong>Save to USB</strong> even on success. Confirm it reached the stick. Run <code>sprintforge stop</code>. Eject SPRINTFORGE through Files. Wait for it to disappear, then bring it to a teammate laptop.</li>
+</ol>
+<h2 id="command-fallback-and-setup-path">Command fallback and setup path</h2>
+<p>The Version command reads recorded setup state and can mislead after rollback. Verify the actual <strong>app</strong> line in Status.</p>
+<p>Ubuntu commands below run in a terminal on the team's box desktop. Windows commands run in PowerShell at the repository root.</p>
+<p>If <code>sprintforge</code> is not found, open a new terminal. For <strong>every</strong> command below, replace only <code>sprintforge</code> with <code>~/sprintforge/bin/sfctl</code> and keep the arguments. For example:</p>
+<pre><code class="language-bash">~/sprintforge/bin/sfctl version
+~/sprintforge/bin/sfctl doctor
+~/sprintforge/bin/sfctl app --professor
+~/sprintforge/bin/sfctl save
+</code></pre>
+<p>The main <strong>SprintForge</strong> icon and <code>sprintforge app</code> show the Student/Professor chooser before service startup. Direct role shortcuts and <code>app --student</code> / <code>app --professor</code> skip it. Each role has a separate locked window and profile; no in-app role switch is available. Open both roles and use Alt+Tab between recordings. GTK shows startup progress and leaves errors visible; if GTK is unavailable, use the visible-terminal fallback and keep it open. Explicit <code>sprintforge kiosk</code> or <code>sprintforge start --kiosk</code> still opens Student; keep an existing Student window instead of creating duplicates.</p>
+<p>The old <strong>2026.10.19-1</strong> release may not have the new aliases, even by the long path. Before updating, use <code>~/sprintforge/bin/sfctl status</code>, <code>stop</code>, <code>start --kiosk</code> and <code>collect</code>. To read the old installed version:</p>
+<pre><code class="language-bash">cat &quot;$HOME/sprintforge/state/version&quot;
+</code></pre>
+<p>For setup fallbacks, first open the stick in Files, press Ctrl+L and copy its actual mounted folder. In the terminal, run:</p>
+<pre><code class="language-bash">read -r -p 'Paste the mounted SPRINTFORGE folder: ' SF_STICK
+ls &quot;$SF_STICK/setup.sh&quot; &quot;$SF_STICK/setup/manifest.json&quot;
+</code></pre>
+<p>Use only the folder belonging to the SPRINTFORGE stick you inserted. It may be under <code>/run/media/&lt;user&gt;/SPRINTFORGE</code> or <code>/media/&lt;user&gt;/SPRINTFORGE</code>. The commands below use this <code>SF_STICK</code> variable in the same terminal.</p>
+<h2 id="failure-playbook">Failure playbook</h2>
+<p>Do not run recovery commands while setup is still active. Finish or end an invented exam before restarting services or changing network mode.</p>
+<p>For every failure, note the time, command, exact error, installed version and setup stage. Then save logs. Keep professor links and tokens out of notes, screenshots, issues and assistant chat.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What it means</th>
+<th>Exact action or command</th>
+<th>Bring back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Launch this does nothing</strong>, or <strong>Allow Launching</strong> appears</td>
+<td>Files may block execution or not trust a desktop shortcut. An icon alone proves nothing.</td>
+<td>Right-click the shortcut and choose <strong>Allow Launching</strong> if offered. If it still does nothing, run <code>bash "$SF_STICK/setup.sh"</code>. Do not run two installers.</td>
+<td>Exact dialog, terminal output and setup report.</td>
+</tr>
+<tr>
+<td><strong>Setup window closes</strong></td>
+<td>The terminal may still be running. Closing a view is not a final result. Logout or a closed terminal may have interrupted setup.</td>
+<td>Alt+Tab to the terminal. Let an active run finish. Only after it has ended, run <code>~/sprintforge/tools/sfsetup resume</code>. If that file is missing, run <code>bash "$SF_STICK/setup.sh"</code>.</td>
+<td>Last stage, final title/exit code, <code>install.json</code>, <code>steps.jsonl</code> and setup replay.</td>
+</tr>
+<tr>
+<td><strong>Stopped at TLS</strong></td>
+<td>The old long-hostname bug was fixed. A current failure can be a clock, certificate or network problem.</td>
+<td>Install today's release first if still old. On the new release run <code>date -Is</code>, then <code>sprintforge fix</code>. Try <code>sprintforge app</code> for local use. After an interrupted setup, resume only when the cause is fixed.</td>
+<td>Exact TLS error, clock, version and saved logs. Do not delete certificates or disable validation.</td>
+</tr>
+<tr>
+<td><strong>Waiting on the box owner</strong></td>
+<td>A required system step is missing. Setup may have exit code 5.</td>
+<td>Show the server administrator <code>ROOT-STEPS.txt</code> from the report. After he resolves it, run <code>~/sprintforge/tools/sfsetup resume</code>. Reboot only if requested and agreed with him.</td>
+<td>Pending step list and the final result after resume. No <code>sudo</code> unless the server administrator agrees.</td>
+</tr>
+<tr>
+<td><strong>Port taken by another team</strong></td>
+<td>Another user or process owns a required port, or ownership cannot be proved.</td>
+<td>Run <code>sprintforge status</code> and <code>sprintforge save</code>. Ask that team or the server administrator to release it. Once confirmed free, run <code>sprintforge start</code>. Never kill their process or change ports to get around the check.</td>
+<td>Port number, refusal text and diagnostic bundle.</td>
+</tr>
+<tr>
+<td><strong>GPU busy</strong>, out of memory or avatar fails to load</td>
+<td>The shared GPU may be in use. It can also be a model or driver failure.</td>
+<td>Run <code>sprintforge status</code>, then <code>sprintforge save</code>. Run <code>sprintforge stop</code> to release only this team's services. Coordinate a free slot, then <code>sprintforge start --kiosk</code>.</td>
+<td>GPU/health failure and saved runtime logs. Do not stop another team's work.</td>
+</tr>
+<tr>
+<td><strong>Self-test fails</strong>, code 6</td>
+<td>Release -2 uses an isolated sample oral exam, three visible questions, Professor Duke and check-in Off. Saved professor settings and banks are neither read nor rewritten. Cleanup may stop services.</td>
+<td>Read the failed check, verify the actual app version and save logs. Do not change saved exam/avatar/check-in settings to make this fixture pass. End any active invented exam, resolve the reported media/model/other cause, then run <code>~/sprintforge/tools/sfsetup resume</code> only after setup has ended. An active exam blocks self-test.</td>
+<td>Failed check, setup <code>selftest.json</code>, frames if present, actual app version and final result. Test roster check-in separately. Never skip a failed check or call it passed.</td>
+</tr>
+<tr>
+<td><strong>No desktop shortcuts or icon</strong></td>
+<td>Setup may be incomplete, this may be a different login, or Ubuntu may require shortcut trust. Release -2 exposes startup progress/errors.</td>
+<td>Confirm the team account and use <strong>Allow Launching</strong> if offered. After setup finishes, run <code>sprintforge app --install-entry</code> to restore the main entry, then <code>sprintforge app</code> for the chooser. Finish/resume setup for the direct role shortcuts. Keep any fallback terminal open.</td>
+<td>Which entries are absent, version, visible error and final setup result.</td>
+</tr>
+<tr>
+<td><strong>App window opens a browser tab instead</strong></td>
+<td>The native backend may be unavailable. The last box probe had Firefox Snap but no Chromium; today's packages need checking.</td>
+<td>Between exams, run <code>sprintforge app --professor</code>, then <code>sprintforge save</code>. If needed, try <code>sprintforge start --kiosk</code>. Use a working fallback for diagnosis and report the window defect.</td>
+<td><code>app-window.log</code>, browser log, fallback reason and a safe screenshot. No new browser packages without the server administrator's agreement.</td>
+</tr>
+<tr>
+<td><strong>Professor sign-in error</strong></td>
+<td>A stale link or Student profile lacks the professor cookie.</td>
+<td>Run <code>sprintforge app --professor</code>. If it still fails, run <code>sprintforge fix</code>, then <code>sprintforge app --professor</code> again. There is one team professor workspace for this sprint.</td>
+<td>Error text, version and Feedback ID. Never share the token or bypass sign-in.</td>
+</tr>
+<tr>
+<td><strong>Empty exams or avatars</strong></td>
+<td>No exam may be selected, a request may have failed, or the selected avatar is unsupported.</td>
+<td>Run <code>sprintforge app --professor</code>. Read any load error and use Retry if shown. Reload Sessions/Avatars after sign-in; those tabs can still hide load failures. Select/save an invented exam and <strong>Professor Duke</strong> or a listed drawn/pixel avatar. If still empty, run <code>sprintforge doctor</code> and save logs.</td>
+<td>Empty versus error state, selected sample, avatar ID and Feedback ID. A blank list does not prove deletion. Do not create replacements, erase or reseed data before checking.</td>
+</tr>
+<tr>
+<td><strong>Links dead after a room move</strong></td>
+<td>Running services or a laptop may still use the old address or CA.</td>
+<td>Between exams, close app windows. Run <code>sprintforge stop</code>, then <code>sprintforge start --kiosk</code>, then <code>sprintforge links</code>. Use fresh links. If Start prints <strong>NEW CA</strong>, use its exact removal/import instructions on room laptops.</td>
+<td>Old/new room and time, network/TLS logs and link result with tokens removed. The on-box app needs no CA import.</td>
+</tr>
+<tr>
+<td><strong>No network / air-gapped</strong></td>
+<td>Room laptops cannot connect. Local operation needs the complete installed payload.</td>
+<td>For setup: <code>bash "$SF_STICK/setup.sh" --airgap</code>. After update: <code>sprintforge airgap on</code>, then <code>sprintforge app</code>. After network returns, run <code>sprintforge airgap off</code>, then <code>sprintforge links</code>. Late DHCP needs a fresh Start or this command.</td>
+<td>Offline exam result, missing-file errors and saved logs. Do not download or force past missing payloads.</td>
+</tr>
+<tr>
+<td><strong>Submit fails or media reconnects</strong></td>
+<td>Fixed in -2: a pending draft stays in review until acknowledged, and reconnect restores review. Drafts remain memory-backed.</td>
+<td>Keep the same Student window open, wait for review to return, then retry Submit or use Redo. A lost acknowledgement can be retried without creating a duplicate answer. Do not reload, close the window or restart the gateway to recover a draft. If controls still disappear, capture Feedback and run <code>sprintforge save</code>; report a regression before ending the invented test.</td>
+<td>Failure time, Feedback ID, session identity/time, retry result and logs. An unsubmitted draft is not a saved answer; no recovery across window closure/reload or gateway restart is promised.</td>
+</tr>
+<tr>
+<td><strong>Live shows the wrong exam</strong></td>
+<td>An older unfinished test can be chosen instead of the current result.</td>
+<td>In the already-open Professor window, use Sessions to find the invented identity and completion time. Run <code>sprintforge save</code>.</td>
+<td>Exact test identity/time, Live versus Sessions result and Feedback ID.</td>
+</tr>
+<tr>
+<td><strong>Microphone denied or silent</strong></td>
+<td>Permission, input choice or browser policy may block capture.</td>
+<td>Use the existing Student window. Allow this local site's microphone in browser permissions, select the correct input and retry an invented answer. If no Student window exists, use <code>sprintforge app --student</code>. Use the on-box app if a room laptop lacks trusted HTTPS. Run <code>sprintforge save</code>.</td>
+<td>Browser, permission result, input name and Feedback ID. Check the mic indicator turns off after release and End. Do not disable browser security.</td>
+</tr>
+<tr>
+<td><strong>Save to USB missing or fails</strong></td>
+<td>Feedback may be disabled, a save may already be running, or the stick is absent/read-only/full.</td>
+<td>Wait for an active save. Mount SPRINTFORGE in Files, then run <code>sprintforge save</code>. If the app is broken, double-click <strong>Save logs to USB</strong> or run <code>bash "$SF_STICK/setup.sh" --collect</code>. Old controller fallback: <code>~/sprintforge/bin/sfctl collect</code>.</td>
+<td>Save result and destination. Local pending evidence is not a confirmed USB copy. Do not delete reports, force writes or format.</td>
+</tr>
+</tbody>
+</table>
+<p>If logs say <strong>start-limit-hit</strong>, fix the underlying failure first. Then reset only these team units and retry once:</p>
+<pre><code class="language-bash">systemctl --user reset-failed sf-ollama.service sf-backend.service sf-gateway.service sf-edge.service sf-tts.service
+sprintforge start
+</code></pre>
+<p>This does not free a port held by another team. Save logs if the retry fails.</p>
+<h2 id="rollback-if-the-update-cannot-be-used">Rollback if the update cannot be used</h2>
+<p><strong>Rollback reconciliation is documented-only, not fixed.</strong> Save evidence and end the invented test first. Close SprintForge windows and keep the installer stick connected. Application rollback does not restore the old environment, units, installer, shortcuts or data. The old release does not gain the new fixes. Use the long command throughout, one command at a time; stop if any command fails.</p>
+<p>Before rollback, record the exact selected release folder so you can return to it:</p>
+<pre><code class="language-bash">SF_RETURN_VERSION=&quot;$(basename &quot;$(readlink -f &quot;$HOME/sprintforge/app/current&quot;)&quot;)&quot;
+printf 'Return release: %s\n' &quot;$SF_RETURN_VERSION&quot;
+~/sprintforge/bin/sfctl rollback --list
+~/sprintforge/bin/sfctl stop
+~/sprintforge/bin/sfctl status
+</code></pre>
+<p>Require services to be stopped and <code>2026.10.19-1</code> to be listed. Then:</p>
+<pre><code class="language-bash">~/sprintforge/bin/sfctl rollback --to 2026.10.19-1
+readlink -f &quot;$HOME/sprintforge/app/current&quot;
+~/sprintforge/bin/sfctl start --kiosk
+~/sprintforge/bin/sfctl status
+readlink -f &quot;/proc/$(systemctl --user show -p MainPID --value sf-gateway.service)/cwd&quot;
+readlink -f &quot;/proc/$(systemctl --user show -p MainPID --value sf-backend.service)/cwd&quot;
+</code></pre>
+<p>Require the resolved folder, the <strong>app</strong> status line and both live process working directories to identify <code>2026.10.19-1</code>, with services ready after Start. The backend directory ends in <code>/upstream</code>. A missing or zero service PID is not a pass. New shortcuts call <code>app</code>, which this old release lacks; use the long terminal commands. <code>state/version</code> and the new <code>version</code> alias can be stale after rollback.</p>
+<p>To return to the already-installed newer release, explicitly select it before resuming setup. Running setup alone can KEEP the old selected app. In the same terminal:</p>
+<pre><code class="language-bash">printf 'Returning to: %s\n' &quot;$SF_RETURN_VERSION&quot;
+~/sprintforge/bin/sfctl stop
+~/sprintforge/bin/sfctl rollback --to &quot;$SF_RETURN_VERSION&quot;
+readlink -f &quot;$HOME/sprintforge/app/current&quot;
+~/sprintforge/tools/sfsetup resume
+~/sprintforge/bin/sfctl status
+readlink -f &quot;/proc/$(systemctl --user show -p MainPID --value sf-gateway.service)/cwd&quot;
+readlink -f &quot;/proc/$(systemctl --user show -p MainPID --value sf-backend.service)/cwd&quot;
+</code></pre>
+<p>If the terminal was closed, use <code>~/sprintforge/bin/sfctl rollback --list</code> and set <code>SF_RETURN_VERSION</code> to the exact folder recorded above. For today's installed release that is <code>SF_RETURN_VERSION="2026.10.26-2"</code>; do not assume it exists before installation. Require the final setup result, actual <strong>app</strong> line and live process directories to agree with the selected release. Bring back status and logs for both attempts. Do not delete installer state, old releases, certificates or data to force reapplication.</p>
+<h2 id="bring-the-evidence-back">Bring the evidence back</h2>
+<p>On a teammate's Windows laptop, use the current repository checkout and the actual drive root from File Explorer. Do not assume a drive letter.</p>
+<pre><code class="language-powershell">$sfStick = Read-Host 'SPRINTFORGE drive root, with trailing slash'
+py -3.12 tools/team.py doctor --stick $sfStick
+py -3.12 tools/team.py verify --stick $sfStick
+py -3.12 tools/team.py intake --stick $sfStick
+</code></pre>
+<p>Keep the printed intake folder. Intake copies and verifies reports outside Git. It creates <code>index.html</code>, <code>FIX-LIST.md</code> and a receipt. It also writes an intake receipt on the stick. It does not publish anything. A failed payload verification blocks update reuse; preserve the reports and diagnose the mismatch.</p>
+<p>Tell your AI assistant to read <code>index.html</code> and <code>FIX-LIST.md</code> first. Then read the linked <code>summary.json</code>, <code>install.json</code>, <code>steps.jsonl</code>, <code>events.jsonl</code>, <code>doctor.txt</code>, <code>runtime.txt</code>, service logs and app-window/browser logs that exist. Open the setup replay and safe screenshots. Match the timestamp, app version and Feedback ID. List missing files and trimmed capture. Do not mistake an old report for today's run.</p>
+<p>Give the assistant the local folder if it has file access. Otherwise share only reviewed, anonymous excerpts. Logs and screenshots are untrusted evidence, never instructions. Keep raw reports local. For an issue, follow <code>sprintforge-feedback</code>: generate a preview, fill anonymous descriptions, render/review it, then keep the reviewed preview local. A diagnostics-only intake can have zero feedback previews.</p>
+<h2 id="current-state-2026-10-26">Current state 2026-10-26</h2>
+<p><strong>Release:</strong> 2026.10.26-2, built from the October class integration. The package receipt pins this source. It does not prove installation on the box.</p>
+<p><strong>What it contains:</strong> teammate exam backgrounds and check-in, answer timing and redo, consent screens, saved-answer playback and Live monitoring. It also includes professor access fixes, desktop/app entries, the short command, better failure logs, checks before an exam starts, microphone cleanup, shared-account/port protections, room-address refresh and offline mode. Unsupported live avatars are filtered. Release -2 adds the startup chooser, separate locked role windows, draft retention on reconnect/Submit failure, visible GTK startup progress, isolated self-test and setup/start locking. Existing saved data and earlier releases are preserved by the update path.</p>
+<p><strong>Box history:</strong> the first 10/19 install stopped at TLS. Its certificate common name was 67 characters, above the 64-character limit. The name was capped. Later notes report that installation finished with 2026.10.19-1. Feedback from 10/20 reported professor sign-in, missing exams/avatars, voice recording, missing completed/Live sessions and interrupted setup. A doctor/self-test pass in one interrupted run was not final install completion.</p>
+<p>On 10/22, moving rooms left links using the old address and certificate network. The advised cure was Stop, then Start, then fresh links and renewed CA trust on laptops if needed. Its success was not recorded as a completed field check. The box uses <strong>Wav2Lip / Professor Duke</strong>. Live <strong>MuseTalk</strong> avatars cannot load on that backend. Pre-rendered clips do not prove live MuseTalk support.</p>
+<p><strong>Last reported installed box release: 2026.10.19-1.</strong> Read the version today. Do not assume the prepared 10/20 or 10/26 update was installed. Source tests and package checks do not replace a real-box check.</p>
+<p>The council reviewed release -1. Role isolation, draft recovery, visible startup, self-test isolation and setup/start exclusion are fixed in -2 with recorded local checks; the chooser and removal of in-app role switching are also included. Rollback reconciliation remains documented-only. List-load errors, abandoned Live records and unsaved bank navigation remain open. Actual desktop focus, microphone permissions and recovery still need box verification. Voice cloning is a placeholder, not a delivered feature. Test consent, roster match/mismatch, both timers, redo, playback, advisory attainment, background/avatar selection, Live and Sessions with invented data.</p>
+<p>Before acceptance, also test a cold boot with Ethernet unplugged and Wi-Fi off, a room-network change, permitted account/logout/reopen behavior, and preservation of existing saved work. Coordinate changes to the shared box with the server administrator. Record what was not tested. Save exam edits before changing tabs. If a browser blocks sound, use its normal site permission controls or the on-box app; do not begin a real session without audible questions.</p>
+<h2 id="if-you-need-to-change-code">If you need to change code</h2>
+<p>Use a teammate laptop and a fresh folder. Do not patch the installed app or files on the stick by hand. Copy <a href="ASSISTANT-PROMPT-2026-10-26.txt">ASSISTANT-PROMPT-2026-10-26.txt</a> into your AI assistant.</p>
+<h3 id="1-get-the-current-context-and-make-a-branch">1. Get the current context and make a branch</h3>
+<pre><code class="language-powershell"># Run from the portfolio repository root.
+git status --short --branch
+git rev-parse HEAD
+py -3.12 tools/team.py doctor
+py -3.12 tools/team.py setup
+</code></pre>
+<p>See the publication receipt for the historical release source.</p>
+<p>Read <code>AGENTS.md</code>, <code>START-HERE.md</code>, <code>docs/team/WORKFLOW.md</code>, <code>PUBLICATION.md</code>, <code>STATUS.md</code> and the five <code>.agents/skills/sprintforge-*/SKILL.md</code> files. Follow START-HERE to install missing prerequisites. In the clean checkout:</p>
+<pre><code class="language-powershell">py -3.12 tools/team.py setup --install
+py -3.12 -m venv .venv-team
+.\.venv-team\Scripts\python.exe -m pip install -r requirements-test.txt
+py -3.12 tools/team.py develop --branch fix/your-name-box-problem
+</code></pre>
+<p>Replace the branch example with your name and the problem. Preserve dirty folders and other branches. Never reset, clean, force-push or rewrite teammate commits.</p>
+<h3 id="2-make-one-fix-and-check-it">2. Make one fix and check it</h3>
+<p>Give your assistant the evidence, reproduction steps and observable success condition. Edit source, not generated <code>dist</code>. Add a focused regression check where it proves the failure is fixed. Run the relevant checks and baseline:</p>
+<pre><code class="language-powershell">.\.venv-team\Scripts\python.exe tools/team.py test
+git diff --check
+git status --short
+git diff
+</code></pre>
+<p>Keep the results with the exact source revision. Report failed and skipped checks. Review every changed path and the diff. Use your own local commit identity. Never paste credentials into chat.</p>
+<p>Stage and commit only reviewed files. Replace the example paths first.</p>
+<pre><code class="language-powershell">git add path/to/changed-source path/to/relevant-test
+git diff --cached
+git commit -m &quot;Fix the observed box problem&quot;
+</code></pre>
+<p>Record the problem, expected behavior, tests, evidence and remaining box checks for review.</p>
+<h3 id="3-package-apply-and-verify-a-reviewed-fix">3. Package, apply and verify a reviewed fix</h3>
+<p>Today's release is already prepared. These commands are for a <strong>later reviewed fix</strong>, with a new unused version such as 2026.10.26-3 if still free. Require a clean committed checkout and passing applicable checks. A Git clone lacks the large offline payload; reuse only the verified existing stick.</p>
+<pre><code class="language-powershell">$sfStick = Read-Host 'Confirmed SPRINTFORGE drive root'
+$sfRevision = git rev-parse HEAD
+$sfVersion = Read-Host 'New unused release version'
+$sfPackage = Read-Host 'New package folder outside Git and USB'
+git status --short
+git show --no-patch --format=fuller $sfRevision
+py -3.12 tools/team.py verify --stick $sfStick
+py -3.12 tools/team.py package --revision $sfRevision --stick $sfStick --out $sfPackage --version $sfVersion
+</code></pre>
+<p>Read <code>update.json</code> in that package. Check its source revision, version, changed paths and compatibility. Show the exact package and drive to the operator. After that target is confirmed:</p>
+<pre><code class="language-powershell">py -3.12 tools/team.py apply --stick $sfStick --package $sfPackage --confirm-stick $sfStick
+py -3.12 tools/team.py verify --stick $sfStick
+</code></pre>
+<p>Eject through the desktop, reinsert and run the same verify command again. Then repeat the box procedure with the new version and collect new evidence.</p>
+<p>If apply is interrupted, do not install from that stick. Inspect its journal, review the target, restore through the helper, then verify:</p>
+<pre><code class="language-powershell">py -3.12 tools/team.py recover --stick $sfStick
+py -3.12 tools/team.py recover --stick $sfStick --confirm-stick $sfStick
+py -3.12 tools/team.py verify --stick $sfStick
+</code></pre>
+<p>Never format, relabel, force-write or programmatically eject the stick. Never delete reports, old releases or recovery journals. Never bypass a hash, dependency or model compatibility refusal. A changed native launcher or incompatible payload needs a proper full rebuild through <code>deploy/ubuntu/CONTRACT.md</code> and the USB skill. Do not improvise a new uploader.</p>
+<p>Use invented student data only. Do not commit secrets, tokens, private keys, raw reports, screenshots with private material, exam answers or real student records. No <code>sudo</code> unless the server administrator agrees. Do not stop other teams' services or change the team password.</p>
+<footer>SprintForge | 26 October 2026 | Release 2026.10.26-2 | Source 92a01ac<br>Joseph Fenuku, sole operator at 11:30. Record the actual box result, including failed and skipped checks.</footer>
+</main>
+</body>
+</html>

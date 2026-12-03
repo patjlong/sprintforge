@@ -1,0 +1,5 @@
+{"time": "2099-01-01T10:00:02.500000", "kind": "asr", "session": "sess-aaaaaaaa", "turn": 1, "seconds": 2.4}
+{"time": "2099-01-01T10:00:03.400000", "kind": "asr", "session": "sess-aaaaaaaa", "turn": 1, "seconds": 2.3}
+{"time": "2099-01-01T10:00:04.950000", "kind": "interview_turn", "session": "sess-aaaaaaaa", "turn": 1, "label": "x", "lock_wait_ms": 0, "check_ms": 3, "route_ms": 2200, "act_ms": 0, "save_ms": 20}
+{"time": "2099-01-01T10:00:05", "kind": "turn_timing", "session": "sess-aaaaaaaa", "turn": 1, "bytes": 50000, "asr_ms": 2400, "engine_ms": 2400, "total_ms": 5000, "outcome": "answered"}
+{"time": "2099-01-01T10:00:05.600000", "kind": "turn_timing", "session": "sess-aaaaaaaa", "turn": 1, "bytes": 50000, "asr_ms": 2300, "engine_ms": 2200, "total_ms": 4600, "outcome": "answered"}

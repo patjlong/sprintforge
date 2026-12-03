@@ -1,0 +1,375 @@
+SPRINTFORGE USB STICK  (CIS 484, Sprint 2)
+
+UPDATE AN EXISTING INSTALL (20 October 2026)
+
+  Double-click "Update SprintForge" on this stick. Read the setup plan and
+  choose Install. It updates the application, keeps existing exams, avatars,
+  sessions and feedback, and checks the station. Leave both setup windows open
+  until the final result appears. "Launch this" uses the same install/update
+  routine and also works for a first install.
+
+  Setup adds "SprintForge Student" and "SprintForge Professor" to the team
+  desktop and application menu. Use Professor to open the existing shared
+  professor workspace and manage exams and avatars. Student opens separately.
+  There are no separate professor accounts for this sprint. If Ubuntu asks,
+  right-click the shortcut and choose Allow Launching. Run these from the team
+  desktop; no administrator password is needed for the shortcuts.
+
+  Open a new terminal on the installed box:
+    sprintforge app
+    sprintforge professor
+    sprintforge help
+  If the short command is unavailable: ~/sprintforge/bin/sfctl help
+  Setup adds ~/.local/bin to new Bash terminals with a marked block in
+  ~/.bashrc. Existing terminals can run: export PATH="$HOME/.local/bin:$PATH"
+
+AIR-GAPPED MODE
+
+  Everything for the exam runs on this box from the verified offline payload.
+  Use sprintforge airgap on, or add --airgap when running setup.sh. The choice
+  is remembered. With no usable LAN address, on-box mode is selected automatically.
+  The app uses loopback only, needs no certificate import, and does not open a
+  room-network listener or print LAN links. Laptops in the room cannot connect.
+  To enable room access again: sprintforge airgap off. Start refreshes the room
+  address and restarts this team's services when the network or TLS identity changes.
+  Re-import a renewed CA on room laptops. The on-box window needs no CA.
+  Rehearse once with Ethernet unplugged and Wi-Fi off: open SprintForge,
+  create a test exam, finish it, review its saved answers, then run
+  sprintforge doctor and sprintforge selftest. Save the result before acceptance.
+
+THE SHORT VERSION: DOUBLE-CLICK
+
+  1. Log in to the box desktop with the team profile: the user name is our
+     group name and the password comes from the server administrator. Do not change it.
+  2. Plug in the stick and open it in Files. It shows up as SPRINTFORGE,
+     with the Duke Dog icon.
+  3. Double-click "Launch this". If Files asks, choose Run. After the first
+     run it has the pixel Duke Dog icon too, so it is easy to find.
+
+  A terminal window opens. It checks the box, shows the plan, and asks you
+  to type y before it changes anything. Everything installs from the stick.
+  If anything is missing, it downloads that from its original source
+  (GitHub, Hugging Face, PyPI) over the box's internet connection. At the
+  end it starts SprintForge and prints the links. The window stays open
+  until you press Enter.
+
+  HOW LONG, AND WHAT NOT TO DO. A first install takes about 20 to 30
+  minutes from the stick (longer on a USB 2 port). The screen may lock
+  during it; that does not stop setup. Do not close the terminal window. If
+  it was closed, run:  ~/sprintforge/tools/sfsetup resume   (if that file is
+  not there yet, double-click "Launch this" again).
+
+  THE SETUP WINDOW. Setup also opens the SprintForge Setup window, an app
+  window of its own (the box's browser only if that window cannot open). It
+  shows the same steps in plain words, with progress bars: checking the
+  box, the plan (with Install and Cancel buttons), copying and checking
+  every file, setting up, anything for the server administrator, the health check, the
+  self-test, and the links at the end. Answer the plan in the window or in
+  the terminal, whichever comes first. The window has a private link that
+  works only on this box, so other teams cannot see or answer it. To show it
+  without installing anything:  bash setup.sh --ui-preview   To leave it
+  off, add --no-ui. The terminal always works on its own.
+
+  Cancel at the plan ends with "Setup was cancelled. Nothing was changed on
+  this box." That is not a failure. If you double-click "Launch this" again
+  while setup is already running, the new terminal only says
+  "Setup is already running in another window." and changes nothing. Press
+  Enter to close it and go back to the first window.
+
+  If double-click opens nothing: right-click inside the stick's window,
+  choose Open in Terminal, and type:  bash setup.sh
+
+  If the setup window is gone or something broke, double-click "Save logs
+  to USB" before you pull the stick. It saves what the laptop needs to fix
+  it (COLLECT DIAGNOSTICS).
+
+  The rest of this file is the same thing step by step, plus what to do
+  if something stops.
+
+STEP 1: PROBE THE BOX. Read-only, about 2 minutes, changes nothing.
+
+  1. Log in to the box desktop with the team profile: the user name is our
+     group name and the password comes from the server administrator. Do not change that
+     password. He needs it to get into every team's profile.
+  2. Plug in the stick. The desktop mounts it by itself, by its label,
+     under /run/media/<user>/SPRINTFORGE on Ubuntu 26.04 (older releases:
+     /media/<user>/SPRINTFORGE), no sudo needed. Open a terminal
+     (Ctrl+Alt+T) and type:
+
+       bash /run/media/$USER/SPRINTFORGE/probe.sh
+
+     (On an older release use /media/$USER/SPRINTFORGE. Or, in Files,
+     right-click inside the stick's window, choose Open in Terminal, and
+     type  bash probe.sh  which needs no path.)
+
+  3. Eject the stick from the desktop (right-click it, then Eject) and bring
+     it back. The report is in reports/<box name>-<time>/ on the stick.
+
+  Fallback, only if the desktop does not mount it AND the team has sudo:
+  mount it by hand and use /mnt/usb wherever this file says
+  /run/media/$USER/SPRINTFORGE (setup and sfctl look in both places):
+
+       sudo mkdir -p /mnt/usb
+       sudo mount -L SPRINTFORGE -o uid=$(id -u),gid=$(id -g),umask=022,utf8 /mnt/usb
+
+  and before pulling it:  sync && sudo umount /mnt/usb
+  Without sudo, ask the server administrator to plug it in while the team is logged in.
+
+WHAT THE PROBE LOOKS AT
+  The Ubuntu release and its python3, GPU and driver, kernel, Secure Boot,
+  the team's disk quota and how much of it the home folder already uses, the
+  desktop, which browsers exist, the webcam, whether sudo and linger are
+  available, network reachability, which ports are in use, and whether Ollama
+  or Docker already exist. It records totals only: no other team's processes,
+  user names, or files.
+
+STEP 2: INSTALL AND START SPRINTFORGE (Joseph and Pat, with the server administrator there)
+
+  The box, as the server administrator described it on 2026-10-13: Ubuntu 26.04 (the probe
+  checks), a desktop, a webcam, internet, and one profile per team. He
+  pre-installs the foundational software and is in the room for installs.
+  Setup does not count on sudo.
+
+  SPACE. Each team has 80 GB for everything, recordings included. Setup keeps
+  25 GB of that free for recordings, and the install itself may take at most
+  40 GB. There is no extra copy on the box: every file is checked on the stick
+  and written once into ~/sprintforge. The plan shows the numbers before
+  anything is written, and setup refuses if they do not fit.
+
+  ROOT STEPS. Only one can be needed for a normal install, and only when it is
+  missing: the NVIDIA driver (a working 570+ driver), plus a restart after a
+  driver install. Setup never uses sudo unless you add --use-sudo to the
+  setup line. Without it, a missing driver does not stop setup: it still does
+  everything else, then prints "Ask the server administrator or IT to run:" with the exact
+  commands and ends with PENDING, not FAILED. Leave it that way unless the
+  server administrator says the team may use sudo.
+
+  OPTIONAL ROOT STEPS (since 2026-10-19 setup leaves these alone and never
+  asks for a password for them; the exam on the box's own screen does not
+  need any of them):
+    - apt packages zstd, sox, build-essential (only later upgrades use them)
+    - linger for the team user. It is off unless you add
+      --with-optional-root-steps. Without it, SprintForge stops when the
+      team logs out, and that frees the GPU for the other teams.
+    - ufw rules 8600/tcp and 8601:8698/udp, only if the firewall is on, and
+      only needed for laptops on the room network
+  To include them, add --with-optional-root-steps to the setup line.
+
+  1. Log in to the box desktop as the team, plug in the stick, open a terminal.
+
+  2. Optional, changes nothing: see exactly what setup would do.
+
+       bash /run/media/$USER/SPRINTFORGE/setup.sh --dry-run
+
+  3. Run setup: double-click "Launch this" on the stick, or type
+
+       bash /run/media/$USER/SPRINTFORGE/setup.sh
+
+     What it asks:
+       - It prints the PLAN: every item it adds under ~/sprintforge, the space
+         the install takes, what is left of the 80 GB, and the ROOT STEPS for
+         this box. Type y to go on. Anything else stops, with nothing changed.
+       - Only with --use-sudo, when the team has sudo and a root step is
+         missing: it prints the exact command first, then sudo asks for the
+         team password. Without --use-sudo it never asks.
+     It only adds. It never removes packages, never changes swap, never turns
+     ufw on or off, and never touches another team's Ollama or ports.
+
+  4. If it ends with PENDING, show the server administrator the "Ask the server administrator or IT to run:"
+     block. It is also saved as ROOT-STEPS.txt in the report on the stick.
+     Once he has run it, continue where setup stopped:
+
+       ~/sprintforge/tools/sfsetup resume
+
+     If it ends with REBOOT NEEDED (only after a driver install; the closing
+     line says "A restart is needed") and the server administrator says OK: eject the stick,
+     restart the box from the desktop power menu, log in again as the team and
+     run the same resume line. After a FAILED message, fix the cause and run
+     it again too. Finished steps are kept. If setup says it still needs the
+     stick, plug it in first.
+
+  5. At the end it runs the doctor check, which also shows the footprint and
+     the space left, starts SprintForge, and prints the links:
+       Student:   https://<box address>:8600/?mode=live#/student
+       Professor: https://<box address>:8600/prof?token=...
+       Kiosk:     http://127.0.0.1:8699/?mode=live#/student
+     The professor token is kept across starts. Do not write it down or post it.
+
+  6. Eject the stick from the desktop before pulling it. The reports and the
+     certificate file are on it.
+
+STOP, START, STATUS (in a terminal on the team's box desktop)
+
+       sprintforge stop              stops every service and frees the GPU
+       sprintforge start             starts again and prints fresh links
+       sprintforge start --kiosk     the same, then opens the kiosk page
+       sprintforge status
+       sprintforge doctor            checks, plus the footprint and the space left
+
+  Nothing starts by itself at boot. Linger is off (unless you added
+  --with-optional-root-steps), so SprintForge stops when the team logs out,
+  and that frees the GPU for the other teams. Run sprintforge stop when you are
+  done anyway, so the other teams get the GPU back at once.
+
+KIOSK (the box's own screen)
+
+  The box has a desktop, so the kiosk is simply the team session's own
+  browser. sprintforge start --kiosk opens Firefox (or Chromium) full screen at
+  http://127.0.0.1:8699/?mode=live#/student, in a profile of its own. Nothing
+  is installed for it. The page comes from the box itself, so the browser
+  trusts it and the microphone works without any certificate. Close the kiosk
+  with Alt+F4.
+
+LAPTOP BROWSER OVER THE LAN (room 2011, from next week)
+
+  Next week the box moves to room 2011, and laptops connect to it by Ethernet.
+  Plug the laptop into the lab network. The box gets a new address there, so
+  run sprintforge stop, then sprintforge start on the
+  box, and use the links it prints. sprintforge start notices the new address and
+  updates SF_LAN_IP in ~/sprintforge/env itself.
+
+  The box signs its HTTPS with its own small certificate authority, valid for
+  30 days and limited to the box's name, localhost and its local network (the
+  /24 around its address). Setup copies it to the stick as
+  reports/<box name>-<time>/sprintforge-ca.crt. On a Windows laptop, in a
+  normal (not admin) Command Prompt, with the stick as D:
+
+       certutil -user -addstore Root D:\reports\<box name>-<time>\sprintforge-ca.crt
+
+  Windows asks you to confirm. Restart the browser, then open the student link.
+
+  After the review, remove it again. The exact line, with this certificate's
+  thumbprint filled in, is in REMOVE-CA.txt in the same folder:
+
+       certutil -user -delstore Root <thumbprint from REMOVE-CA.txt>
+
+  A new address inside the same /24 needs no new certificate. When the box
+  lands on another network (possibly the move to room 2011) or the 30 days run
+  out, sprintforge start is the only thing that makes a new one: it prints NEW CA,
+  the import and removal lines, and where the new ca.crt is (also on the stick
+  when it is plugged in, with the same lines in IMPORT-CA.txt beside it).
+  Remove the old one and import the new one the same way. If the box's
+  firewall is on, the two ufw rules from the ROOT STEPS must be in place for
+  laptops.
+
+BEFORE THE REVIEW
+
+  The Feedback button and the Save to USB button on the exam pages are for
+  test sessions. Turn them off before the professor or the client sees it:
+
+    1. Open ~/sprintforge/env in a text editor and change the line
+       SF_FEEDBACK=1  to  SF_FEEDBACK=0
+    2. sprintforge stop
+    3. sprintforge start
+    4. Open the student page and check that both buttons are gone.
+
+  Running setup again (resume included) preserves the existing SF_FEEDBACK
+  setting. A first install enables feedback for test sessions. Check the
+  buttons before every review; the old env file is kept as env.prev-<time>.
+
+UNDO OR REMOVE
+
+  Today's undo is  sprintforge stop  (it stops every service and
+  frees the GPU). sfctl rollback only works after an update, when an older
+  version of the app sits next to the current one; with one version there
+  is nothing to roll back to.
+
+  To remove everything SprintForge put on this box, in a terminal on the
+  team's desktop, in this order:
+
+    1. sprintforge stop
+    2. systemctl --user disable --now sprintforge.target
+       (It says the unit has no installation config. That is fine: nothing
+       is enabled at boot, and this only makes sure it is stopped.)
+    3. Delete the unit files and the dock-icon file, one command per line:
+         rm -f ~/.config/systemd/user/sf-*.service
+         rm -f ~/.config/systemd/user/sf-diag@.service
+         rm -f ~/.config/systemd/user/sprintforge.target
+         rm -f ~/.local/share/applications/sprintforge-setup.desktop
+         rm -f ~/.local/share/applications/sprintforge.desktop
+         rm -f ~/.local/share/applications/sprintforge-student.desktop
+         rm -f ~/.local/share/applications/sprintforge-professor.desktop
+         rm -f ~/Desktop/sprintforge-student.desktop
+         rm -f ~/Desktop/sprintforge-professor.desktop
+         rm -f ~/.local/bin/sprintforge
+       Remove only the marked SprintForge command PATH block from ~/.bashrc.
+       If the desktop folder has another name, remove its two shortcuts there.
+    4. systemctl --user daemon-reload
+    5. loginctl disable-linger
+       (Only if linger was turned on with --with-optional-root-steps.)
+    6. rm -rf ~/sprintforge
+
+  Before step 6, if you want to keep what has not reached the stick yet
+  (crash bundles and testers' feedback wait in ~/sprintforge/diag/pending),
+  plug the stick in and double-click "Save logs to USB" first. Step 6 deletes
+  them. Nothing on the stick is touched by any of this.
+
+  Left behind, on purpose: GNOME's remembered icon for the stick (a small
+  entry in ~/.local/share/gvfs-metadata), and the report folders on the
+  stick.
+
+IF SOMETHING FAILS
+  Setup prints FAILED and what to fix, or PENDING and what to ask the server administrator.
+  The full log is in reports/<box name>-<time>/ on the stick (install.json,
+  steps.jsonl). It holds no student data, tokens or other teams' details.
+
+  What you see, and what to do:
+
+    Self-test failed (code 6) but you need the demo:
+        sprintforge start --kiosk
+      SprintForge is installed; only the self-test failed. Setup printed
+      where the report is saved. Save logs to USB before pulling the stick.
+
+    Passed with a warning: video below 20 fps means the exam works, just
+    less smoothly. Nothing to fix before the demo.
+
+    Closed the terminal or logged out during setup:
+        ~/sprintforge/tools/sfsetup resume
+      Finished steps are kept. If that file is not there yet, double-click
+      "Launch this" again.
+
+    "A restart is needed" (code 3): restart the box from the desktop power
+    menu, log in as the team, then run the resume line above.
+
+    "Waiting on the box owner" (code 5): show the server administrator the list, then run
+    the resume line above.
+
+    A service stays down and its log says start-limit-hit or "Start request
+    repeated too quickly": a service that cannot start (another team may
+    hold its port) is stopped after 5 tries in 10 minutes, and 5 starts by
+    hand in 10 minutes count too. Run  systemctl --user reset-failed  then
+    sprintforge start. If it fails again, Save logs to USB.
+
+    GNOME may show a Welcome tour at the first login: close it.
+
+    At Complete the exam page may cover the setup window: Alt+Tab to see the
+    links.
+
+    Firefox asks once for the microphone: click Allow.
+
+COLLECT DIAGNOSTICS (for fixing things on the laptop)
+
+  Setup saves a diagnostic bundle by itself at the end of every run, and
+  SprintForge saves one when a service crashes. To save one by hand, at any
+  time, even when the install is broken or only half done:
+
+  1. Plug in the stick and open it in Files.
+  2. Double-click "Save logs to USB". If Files asks, choose Run.
+
+  Or in a terminal:  bash /run/media/$USER/SPRINTFORGE/setup.sh --collect
+  Or, once SprintForge is installed:  sprintforge collect
+
+  A bundle is a folder in reports/diag/<box name>-<time>-<reason>/ on the
+  stick: what the box and SprintForge looked like (summary.json, system.txt,
+  services.txt), the last lines of each service log, the last health check,
+  a copy of the setup page that opens in any browser (setup-page.html), and
+  screenshots of that page and of the kiosk page when a browser can make
+  them. It never takes a picture of the desktop. It holds no tokens, no
+  passwords, no keys and no student text; the user name shows as $USER.
+
+  Every bundle is saved on the box first, in ~/sprintforge/diag/pending.
+  When the stick is not plugged in, or is read-only, it waits there and goes
+  to the stick the next time setup or collect runs with the stick in. The
+  same goes for testers' feedback (reports/feedback on the stick). Nothing is
+  ever deleted, on the box or on the stick. Eject the stick in Files before
+  pulling it, then bring it back to the laptop.

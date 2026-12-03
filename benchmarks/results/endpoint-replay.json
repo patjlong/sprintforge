@@ -1,0 +1,1270 @@
+{
+  "tool": "tools/endpoint_replay.mjs",
+  "evidence": "laptop only, synthetic traces; not measured on the class server or with real students",
+  "generated": "2026-11-24T23:12:25.982Z",
+  "git_rev": "f08d93f",
+  "node": "v22.22.2",
+  "tick_ms": 50,
+  "traces": [
+    {
+      "name": "pause-0.5s",
+      "ms": 11600,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          3600,
+          5600
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "pause-1.0s",
+      "ms": 12100,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          4100,
+          6100
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "pause-1.5s",
+      "ms": 12600,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          4600,
+          6600
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "pause-2.5s",
+      "ms": 13600,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          5600,
+          7600
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "pause-3.5s",
+      "ms": 14600,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          6600,
+          8600
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "speech-at-mic-open",
+      "ms": 11000,
+      "speech_ms": [
+        [
+          0,
+          2500
+        ],
+        [
+          3500,
+          5000
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "room-0.02",
+      "ms": 12100,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          4100,
+          6100
+        ]
+      ],
+      "room": 0.02,
+      "voice": 0.1
+    },
+    {
+      "name": "steady-noise-0.05",
+      "ms": 12100,
+      "speech_ms": [
+        [
+          600,
+          3100
+        ],
+        [
+          4100,
+          6100
+        ]
+      ],
+      "room": 0.05,
+      "voice": 0.25
+    },
+    {
+      "name": "steady-noise-0.10",
+      "ms": 13000,
+      "speech_ms": [
+        [
+          1500,
+          4000
+        ],
+        [
+          5000,
+          7000
+        ]
+      ],
+      "room": 0.1,
+      "voice": 0.4
+    },
+    {
+      "name": "steady-noise-0.10-nobody-speaks",
+      "ms": 10000,
+      "speech_ms": [],
+      "room": 0.1,
+      "voice": 0.4
+    },
+    {
+      "name": "speech-at-mic-open-noise-0.10",
+      "ms": 11000,
+      "speech_ms": [
+        [
+          0,
+          2500
+        ],
+        [
+          3500,
+          5000
+        ]
+      ],
+      "room": 0.1,
+      "voice": 0.4
+    },
+    {
+      "name": "chatter-0.06-nobody-at-the-mic",
+      "ms": 10000,
+      "speech_ms": [],
+      "room": 0.02,
+      "voice": 0.06
+    },
+    {
+      "name": "chatter-0.10-nobody-at-the-mic",
+      "ms": 10000,
+      "speech_ms": [],
+      "room": 0.03,
+      "voice": 0.1
+    },
+    {
+      "name": "talk-at-once-2s-no-gap-then-quiet",
+      "ms": 8000,
+      "speech_ms": [
+        [
+          0,
+          2000
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "talk-at-once-1.5s-no-gap-then-words",
+      "ms": 10000,
+      "speech_ms": [
+        [
+          0,
+          1500
+        ],
+        [
+          1500,
+          4000
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "talk-at-once-6.5s-no-gap-then-words",
+      "ms": 15000,
+      "speech_ms": [
+        [
+          0,
+          6500
+        ],
+        [
+          6500,
+          9000
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.1
+    },
+    {
+      "name": "talk-at-once-0.2-6.5s-no-gap-then-words",
+      "ms": 15000,
+      "speech_ms": [
+        [
+          0,
+          6500
+        ],
+        [
+          6500,
+          9000
+        ]
+      ],
+      "room": 0.004,
+      "voice": 0.2
+    },
+    {
+      "name": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+      "ms": 14000,
+      "speech_ms": [],
+      "room": 0.004,
+      "voice": 0.1
+    }
+  ],
+  "results": [
+    {
+      "setting": "endSilenceMs-1200",
+      "options": {
+        "endSilenceMs": 1200,
+        "startMs": 150,
+        "calibrateMs": 250,
+        "floorCap": 0.03,
+        "dipRatio": 0.5,
+        "dipTicks": 2,
+        "dipWatchMs": null,
+        "minLevel": 0.012,
+        "ratio": 3,
+        "maxMs": 600000
+      },
+      "false_cutoffs": 3,
+      "missed_starts": 0,
+      "false_starts": 2,
+      "never_ended": 1,
+      "max_last_speech_to_end_ms": 1250,
+      "runs": [
+        {
+          "trace": "pause-0.5s",
+          "start_ms": 750,
+          "end_ms": 6650,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "pause-1.0s",
+          "start_ms": 750,
+          "end_ms": 7150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "pause-1.5s",
+          "start_ms": 750,
+          "end_ms": 4150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-2.5s",
+          "start_ms": 750,
+          "end_ms": 4150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-3.5s",
+          "start_ms": 750,
+          "end_ms": 4150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open",
+          "start_ms": 450,
+          "end_ms": 6050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "room-0.02",
+          "start_ms": 750,
+          "end_ms": 7150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "steady-noise-0.05",
+          "start_ms": 750,
+          "end_ms": 7150,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "steady-noise-0.10",
+          "start_ms": 1650,
+          "end_ms": 8050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "steady-noise-0.10-nobody-speaks",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open-noise-0.10",
+          "start_ms": 450,
+          "end_ms": 6050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "chatter-0.06-nobody-at-the-mic",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "chatter-0.10-nobody-at-the-mic",
+          "start_ms": 450,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": true,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "talk-at-once-2s-no-gap-then-quiet",
+          "start_ms": 2050,
+          "end_ms": 3250,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1250
+        },
+        {
+          "trace": "talk-at-once-1.5s-no-gap-then-words",
+          "start_ms": 1950,
+          "end_ms": 5050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "talk-at-once-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "talk-at-once-0.2-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1050
+        },
+        {
+          "trace": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+          "start_ms": 8050,
+          "end_ms": 9250,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        }
+      ]
+    },
+    {
+      "setting": "endSilenceMs-1500",
+      "options": {
+        "endSilenceMs": 1500,
+        "startMs": 150,
+        "calibrateMs": 250,
+        "floorCap": 0.03,
+        "dipRatio": 0.5,
+        "dipTicks": 2,
+        "dipWatchMs": null,
+        "minLevel": 0.012,
+        "ratio": 3,
+        "maxMs": 600000
+      },
+      "false_cutoffs": 3,
+      "missed_starts": 0,
+      "false_starts": 2,
+      "never_ended": 1,
+      "max_last_speech_to_end_ms": 1550,
+      "runs": [
+        {
+          "trace": "pause-0.5s",
+          "start_ms": 750,
+          "end_ms": 6950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "pause-1.0s",
+          "start_ms": 750,
+          "end_ms": 7450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "pause-1.5s",
+          "start_ms": 750,
+          "end_ms": 4450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-2.5s",
+          "start_ms": 750,
+          "end_ms": 4450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-3.5s",
+          "start_ms": 750,
+          "end_ms": 4450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open",
+          "start_ms": 450,
+          "end_ms": 6350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "room-0.02",
+          "start_ms": 750,
+          "end_ms": 7450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "steady-noise-0.05",
+          "start_ms": 750,
+          "end_ms": 7450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "steady-noise-0.10",
+          "start_ms": 1650,
+          "end_ms": 8350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "steady-noise-0.10-nobody-speaks",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open-noise-0.10",
+          "start_ms": 450,
+          "end_ms": 6350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "chatter-0.06-nobody-at-the-mic",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "chatter-0.10-nobody-at-the-mic",
+          "start_ms": 450,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": true,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "talk-at-once-2s-no-gap-then-quiet",
+          "start_ms": 2050,
+          "end_ms": 3550,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1550
+        },
+        {
+          "trace": "talk-at-once-1.5s-no-gap-then-words",
+          "start_ms": 1950,
+          "end_ms": 5350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "talk-at-once-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "talk-at-once-0.2-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10350,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1350
+        },
+        {
+          "trace": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+          "start_ms": 8050,
+          "end_ms": 9550,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        }
+      ]
+    },
+    {
+      "setting": "endSilenceMs-2000",
+      "options": {
+        "endSilenceMs": 2000,
+        "startMs": 150,
+        "calibrateMs": 250,
+        "floorCap": 0.03,
+        "dipRatio": 0.5,
+        "dipTicks": 2,
+        "dipWatchMs": null,
+        "minLevel": 0.012,
+        "ratio": 3,
+        "maxMs": 600000
+      },
+      "false_cutoffs": 2,
+      "missed_starts": 0,
+      "false_starts": 2,
+      "never_ended": 1,
+      "max_last_speech_to_end_ms": 2050,
+      "runs": [
+        {
+          "trace": "pause-0.5s",
+          "start_ms": 750,
+          "end_ms": 7450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-1.0s",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-1.5s",
+          "start_ms": 750,
+          "end_ms": 8450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-2.5s",
+          "start_ms": 750,
+          "end_ms": 4950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-3.5s",
+          "start_ms": 750,
+          "end_ms": 4950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open",
+          "start_ms": 450,
+          "end_ms": 6850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "room-0.02",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.05",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10",
+          "start_ms": 1650,
+          "end_ms": 8850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10-nobody-speaks",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open-noise-0.10",
+          "start_ms": 450,
+          "end_ms": 6850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "chatter-0.06-nobody-at-the-mic",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "chatter-0.10-nobody-at-the-mic",
+          "start_ms": 450,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": true,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "talk-at-once-2s-no-gap-then-quiet",
+          "start_ms": 2050,
+          "end_ms": 4050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2050
+        },
+        {
+          "trace": "talk-at-once-1.5s-no-gap-then-words",
+          "start_ms": 1950,
+          "end_ms": 5850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "talk-at-once-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "talk-at-once-0.2-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+          "start_ms": 8050,
+          "end_ms": 10050,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        }
+      ]
+    },
+    {
+      "setting": "endSilenceMs-3000",
+      "options": {
+        "endSilenceMs": 3000,
+        "startMs": 150,
+        "calibrateMs": 250,
+        "floorCap": 0.03,
+        "dipRatio": 0.5,
+        "dipTicks": 2,
+        "dipWatchMs": null,
+        "minLevel": 0.012,
+        "ratio": 3,
+        "maxMs": 600000
+      },
+      "false_cutoffs": 1,
+      "missed_starts": 0,
+      "false_starts": 2,
+      "never_ended": 1,
+      "max_last_speech_to_end_ms": 3050,
+      "runs": [
+        {
+          "trace": "pause-0.5s",
+          "start_ms": 750,
+          "end_ms": 8450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "pause-1.0s",
+          "start_ms": 750,
+          "end_ms": 8950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "pause-1.5s",
+          "start_ms": 750,
+          "end_ms": 9450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "pause-2.5s",
+          "start_ms": 750,
+          "end_ms": 10450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "pause-3.5s",
+          "start_ms": 750,
+          "end_ms": 5950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open",
+          "start_ms": 450,
+          "end_ms": 7850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "room-0.02",
+          "start_ms": 750,
+          "end_ms": 8950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "steady-noise-0.05",
+          "start_ms": 750,
+          "end_ms": 8950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "steady-noise-0.10",
+          "start_ms": 1650,
+          "end_ms": 9850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "steady-noise-0.10-nobody-speaks",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open-noise-0.10",
+          "start_ms": 450,
+          "end_ms": 7850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "chatter-0.06-nobody-at-the-mic",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "chatter-0.10-nobody-at-the-mic",
+          "start_ms": 450,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": true,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "talk-at-once-2s-no-gap-then-quiet",
+          "start_ms": 2050,
+          "end_ms": 5050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 3050
+        },
+        {
+          "trace": "talk-at-once-1.5s-no-gap-then-words",
+          "start_ms": 1950,
+          "end_ms": 6850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "talk-at-once-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 11850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "talk-at-once-0.2-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 11850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2850
+        },
+        {
+          "trace": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+          "start_ms": 8050,
+          "end_ms": 11050,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        }
+      ]
+    },
+    {
+      "setting": "current-defaults",
+      "options": {
+        "endSilenceMs": 2000,
+        "startMs": 150,
+        "calibrateMs": 250,
+        "floorCap": 0.03,
+        "dipRatio": 0.5,
+        "dipTicks": 2,
+        "dipWatchMs": null,
+        "minLevel": 0.012,
+        "ratio": 3,
+        "maxMs": 600000
+      },
+      "false_cutoffs": 2,
+      "missed_starts": 0,
+      "false_starts": 2,
+      "never_ended": 1,
+      "max_last_speech_to_end_ms": 2050,
+      "runs": [
+        {
+          "trace": "pause-0.5s",
+          "start_ms": 750,
+          "end_ms": 7450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-1.0s",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-1.5s",
+          "start_ms": 750,
+          "end_ms": 8450,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "pause-2.5s",
+          "start_ms": 750,
+          "end_ms": 4950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "pause-3.5s",
+          "start_ms": 750,
+          "end_ms": 4950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": true,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open",
+          "start_ms": 450,
+          "end_ms": 6850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "room-0.02",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.05",
+          "start_ms": 750,
+          "end_ms": 7950,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10",
+          "start_ms": 1650,
+          "end_ms": 8850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10-nobody-speaks",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "speech-at-mic-open-noise-0.10",
+          "start_ms": 450,
+          "end_ms": 6850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "chatter-0.06-nobody-at-the-mic",
+          "start_ms": null,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "chatter-0.10-nobody-at-the-mic",
+          "start_ms": 450,
+          "end_ms": null,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": true,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        },
+        {
+          "trace": "talk-at-once-2s-no-gap-then-quiet",
+          "start_ms": 2050,
+          "end_ms": 4050,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 2050
+        },
+        {
+          "trace": "talk-at-once-1.5s-no-gap-then-words",
+          "start_ms": 1950,
+          "end_ms": 5850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "talk-at-once-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "talk-at-once-0.2-6.5s-no-gap-then-words",
+          "start_ms": 6950,
+          "end_ms": 10850,
+          "missed_start": false,
+          "false_start": false,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": 1850
+        },
+        {
+          "trace": "steady-noise-0.10-stops-at-8s-nobody-speaks",
+          "start_ms": 8050,
+          "end_ms": 10050,
+          "missed_start": false,
+          "false_start": true,
+          "never_ended": false,
+          "false_cutoff": false,
+          "last_speech_to_end_ms": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "machine": "Room 2011 class server (Dell Pro Max Slim FCS1250), the machine SprintForge is built for",
+  "source": "sfbox-check-1 box report, read over SSH by the team account, 2026-11-10T23:48:13Z",
+  "label": "seen on server (read by a script, 2026-11-10)",
+  "os": "Ubuntu 26.04.1 LTS",
+  "gpu": "NVIDIA RTX PRO 2000 Blackwell",
+  "gpu_total_mib": 16311,
+  "gpu_used_idle_mib": 172,
+  "ram_total_mib": 30767,
+  "swap_total_mib": 8191,
+  "disk": "937G NVMe root, 536G free at the time of the report",
+  "shared_by": "six CIS 484 teams; per-team RAM and CPU caps announced by the course server administrator on 2026-11-13",
+  "team_ports": "8600 HTTPS edge, 8699 kiosk (loopback), UDP 8601-8698 media",
+  "internet": "none on the server",
+  "not_recorded": [
+    "CPU model and core count (the box report does not collect them; add lscpu to the next check)",
+    "the per-team RAM and CPU cap values (set after this report)"
+  ]
+}

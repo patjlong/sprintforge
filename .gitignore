@@ -1,0 +1,74 @@
+# Environments and dependencies (setup recreates them)
+gateway-venv/
+upstream/.venv/
+.venv/
+venv/
+node_modules/
+tools/sfopen/target/
+tools/kitlint/target/
+upstream/web/dist/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Model weights: never committed, each person downloads them (see README)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
+*.gguf
+models/kokoro/
+models/piper/
+upstream/models/
+model-download/
+
+# Built avatars (frames of real faces live here) and anything a session writes
+upstream/data/
+runtime/
+sessions/
+logs/
+*.log
+feedback.jsonl
+
+# Secrets, tokens, keys and certificates
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.crt
+*.token
+assist-token*
+upstream/ssl_certs/*
+!upstream/ssl_certs/put ssl_certs here.txt
+
+# Recordings
+*.wav
+*.webm
+*.m4a
+*.mp3
+
+# Local backups
+*.bak
+*.bak-*
+*.v1
+
+# Personal notes for the brainstorm console stay on your machine (README.md in notes/ is kept)
+notes/*
+!notes/README.md
+
+# Teammate builds, imported USB data and local settings stay out of source control.
+deploy/ubuntu/build/
+.team/
+.venv-team/
+.team-local.json
+field-reports/
+reports/
+feedback/
+usb-stage/
+*.rejected
+
+# Locally generated demo fixtures. Use synthetic data in a fresh checkout.
+/upstream/web/public/demo/

@@ -1,0 +1,98 @@
+{
+  "id": "demo-exams--timed-30-seconds",
+  "title": "Timed oral exam: 30 seconds per answer, 5 minute session",
+  "mode": "oral_exam",
+  "sample": true,
+  "notes": "Invented, very easy questions for demos and recordings. Each one has one obvious answer, so anybody can answer out loud in a few seconds. Change or replace them in Question banks.",
+  "follow_up_policy": "when_vague",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for joining. This is a quick practice exam with very easy questions, so short answers are fine. Your professor does all of the grading.",
+  "closing": "That was the last question. Thank you. Your professor will review this session.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Colors",
+      "text": "What color is a stop sign?",
+      "probe_hints": [
+        "what drivers do at a stop sign"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Red"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q2",
+      "topic": "Multiplication",
+      "text": "What is 2 times 5?",
+      "probe_hints": [
+        "how they worked it out"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "10 | ten"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q3",
+      "topic": "Addition",
+      "text": "What is 3 plus 4?",
+      "probe_hints": [
+        "how they worked it out"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "7 | seven"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q4",
+      "topic": "Days and time",
+      "text": "How many months are in a year?",
+      "probe_hints": [
+        "name one of the months"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "12 | twelve"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "q5",
+      "topic": "Animal sounds",
+      "text": "What sound does a dog make?",
+      "probe_hints": [
+        "when a dog makes that sound"
+      ],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "answer_requirement": "identify",
+      "follow_up_answer_requirement": "auto",
+      "strong_points": [
+        "Bark | woof"
+      ],
+      "difficulty": "intro"
+    }
+  ]
+}

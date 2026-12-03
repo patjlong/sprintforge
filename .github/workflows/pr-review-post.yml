@@ -1,0 +1,192 @@
+name: PR review comment
+# Posts the one sticky review comment, and runs the optional AI review, AFTER a "PR review" run (pr-review.yml)
+# completes. How it works and the admin settings it needs: docs/handbook/ci-and-review.md (KI-44).
+#
+# Why a separate workflow: under `pull_request` a same-repository PR can rewrite pr-review.yml before anyone
+# reviews it, so no job there may hold a write token or a secret. GitHub reads a `workflow_run` workflow from the
+# DEFAULT branch, never from the PR, so this file and the code it runs are the reviewed, merged versions.
+# - Every checkout here is `github.sha`, the default branch commit this file came from. No job checks out,
+#   builds or runs the PR's code.
+# - The PR's identity comes from GitHub's metadata, never from an artifact: base/tools/pr_review.py reads the
+#   finished run through the API (event pull_request, workflow file pr-review.yml, this repository, head
+#   repository this repository, so forks are skipped), takes the PR from the run's own pull_requests list, which
+#   must name exactly one PR (empty or several is refused; there is no search by commit), and checks that the
+#   PR is open with that same head commit and still targets the base branch the run tested.
+# - The finished run's findings-* artifacts are downloaded through the API as data and validated (one plain
+#   <id>.json per zip, schema, sizes); actions/download-artifact is not used.
+# - Only `post` may write to the PR, and only `ai-review` sees the model key, which lives in the `ai-review`
+#   environment. An admin should give that environment required reviewers with "Prevent self-review" ticked,
+#   and reviewers approve only deployments this workflow requests (see the handbook).
+# This file takes effect only once it is on the default branch: the PR that adds it gets no posted comment.
+on:
+  workflow_run:
+    workflows: ["PR review"]
+    types: [completed]
+permissions: {}
+concurrency:
+  group: pr-review-post-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  # Read-only. Who the finished run belongs to, from GitHub's metadata. Writes only checked values (ok, the PR
+  # number, the head and base commits, and whether the secrets and data jobs passed) as job outputs.
+  identify:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      ok: ${{ steps.who.outputs.ok }}
+      pr: ${{ steps.who.outputs.pr }}
+      head_sha: ${{ steps.who.outputs.head_sha }}
+      base_sha: ${{ steps.who.outputs.base_sha }}
+      ai_ready: ${{ steps.who.outputs.ai_ready }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          path: base
+          persist-credentials: false
+      - name: Identify the PR from the run and the pull request API (default branch code)
+        id: who
+        shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+        env:
+          PATH: /usr/bin:/bin
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          GH_CONFIG_DIR="$(/usr/bin/mktemp -d)" /usr/bin/python3 -I -S -B base/tools/pr_review.py identify --run-id "$RUN_ID" --output "$GITHUB_OUTPUT"
+
+  # Optional and advisory, never a required check. OFF unless the repository variable SF_AI_REVIEW is 'on'. The
+  # model key is the ANTHROPIC_API_KEY secret of the `ai-review` environment, so it reaches this job only, and
+  # only after a required reviewer of that environment approves (once an admin has added reviewers). Only for a
+  # PR from this repository whose secrets and data jobs passed (no diff with a leaked secret or student data goes
+  # to a third party). Read-only token. The working folder is the default branch; the PR's diff is fetched
+  # through the API as a file, between the PR's base and head commits from `identify`. The model may read files
+  # and write exactly one file; the artifact holds only the wrapper's ai-review.json, which `post` accepts only
+  # as the advisory ai-review check and only from this run.
+  ai-review:
+    needs: identify
+    if: vars.SF_AI_REVIEW == 'on' && needs.identify.outputs.ok == 'yes' && needs.identify.outputs.ai_ready == 'yes'
+    environment: ai-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      HEAD_SHA: ${{ needs.identify.outputs.head_sha }}
+      BASE_SHA: ${{ needs.identify.outputs.base_sha }}
+    steps:
+      # Credentials stay on this checkout because claude-code-action may run `git fetch origin <base>` here
+      # before the model starts (src/github/operations/restore-config.ts at the pinned commit). The token is
+      # read-only and ends with the job; the model is denied Read on .git/.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Decide whether the review can run
+        id: plan
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "run=no-key" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fingerprint the base files the wrapper runs
+        id: before
+        if: steps.plan.outputs.run == 'yes'
+        run: echo "sum=$(cat tools/pr_review.py tools/data_scan.py .github/review-rules.yml | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Fetch the PR's diff through the API as data (no PR code is checked out)
+        if: steps.plan.outputs.run == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for sha in "$HEAD_SHA" "$BASE_SHA"; do
+            if ! printf '%s' "$sha" | grep -Eqx '[0-9a-f]{40}'; then
+              echo "::error::identify gave no full commit"
+              exit 1
+            fi
+          done
+          mkdir -p sf-ai-review
+          gh api -H "Accept: application/vnd.github.diff" "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" > sf-ai-review/full.diff
+          head -c 400000 sf-ai-review/full.diff > sf-ai-review/pr.diff
+          rm -f sf-ai-review/full.diff
+      - name: Prompt and tool limits from the default branch's rules
+        id: prompt
+        if: steps.plan.outputs.run == 'yes'
+        run: python -I -B tools/pr_review.py ai-prompt --diff sf-ai-review/pr.diff --out-md "$GITHUB_WORKSPACE/sf-ai-review/ai-review.md" --output "$GITHUB_OUTPUT"
+      - name: AI review (advisory)
+        if: steps.plan.outputs.run == 'yes'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@61a9c274fa7110a66dfafc1bbbced03833eb25fe # v1.0.269
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          claude_args: ${{ steps.prompt.outputs.claude_args }}
+          prompt: ${{ steps.prompt.outputs.prompt }}
+      - name: Record the AI review as an advisory row (default branch wrapper, its files unchanged)
+        if: always() && steps.plan.outputs.run != ''
+        env:
+          RUN: ${{ steps.plan.outputs.run }}
+          BEFORE: ${{ steps.before.outputs.sum }}
+        run: |
+          if [ "$RUN" = no-key ]; then
+            python -I -B tools/pr_review.py ai-review --skip-reason "SF_AI_REVIEW is on but the ai-review environment has no ANTHROPIC_API_KEY secret" --out sf-ai-out/ai-review.json
+            exit 0
+          fi
+          now=$(cat tools/pr_review.py tools/data_scan.py .github/review-rules.yml | sha256sum | cut -d' ' -f1)
+          if [ "$now" != "$BEFORE" ]; then
+            echo "::error::the base files changed while the model ran; its output is not recorded"
+            exit 1
+          fi
+          python -I -B tools/pr_review.py ai-review --input sf-ai-review/ai-review.md --out sf-ai-out/ai-review.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: findings-ai-review
+          path: sf-ai-out/ai-review.json
+          if-no-files-found: ignore
+
+  # The only job that may write to the PR. It checks out the default branch only and runs its
+  # tools/pr_review.py publish-run with the runner's root-owned /usr/bin/python3 -I -S (no environment variables,
+  # no site-packages, no current folder on the path), /usr/bin/gh by absolute path, PATH fixed and a fresh gh
+  # config folder. publish-run checks the run and the PR against the API again, downloads the finished run's
+  # findings-* artifacts (and this run's findings-ai-review) through the API, validates them as untrusted data,
+  # applies each job's result from the jobs API, renders the comment itself, checks the PR's head once more and
+  # posts it (target binding, sha256, read-back, never resent). Its verdict must agree with the summary job's
+  # result, or it still posts with a warning and fails (exit 6).
+  post:
+    needs: [identify, ai-review]
+    if: ${{ !cancelled() && needs.identify.outputs.ok == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          path: base
+          persist-credentials: false
+      - name: Fetch and validate the findings, then post the one sticky comment (default branch code, verified send)
+        shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+        env:
+          PATH: /usr/bin:/bin
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          GH_CONFIG_DIR="$(/usr/bin/mktemp -d)" /usr/bin/python3 -I -S -B base/tools/pr_review.py publish-run \
+            --run-id "$RUN_ID" --this-run-id "$GITHUB_RUN_ID" --artifacts "$RUNNER_TEMP/untrusted-findings" \
+            --run-url "$RUN_URL" --out "$RUNNER_TEMP/comment.md"

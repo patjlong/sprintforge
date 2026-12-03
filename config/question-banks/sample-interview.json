@@ -1,0 +1,43 @@
+{
+  "id": "sample-interview",
+  "title": "Sample practice interview",
+  "mode": "interview",
+  "sample": true,
+  "notes": "Invented stand-in questions for development and demos. Replace or extend in the professor view.",
+  "follow_up_policy": "when_vague",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for taking the time. This is a practice interview. I'll ask you some questions, and you can answer however feels natural. Let's get started.",
+  "closing": "That's all of my questions. Thanks for talking with me today. Your answers are saved for review.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Introduction",
+      "text": "To start, tell me a little about yourself and what you're studying.",
+      "probe_hints": ["what drew them to the field"]
+    },
+    {
+      "id": "q2",
+      "topic": "Project experience",
+      "text": "Tell me about a project you're proud of. What was your part in it?",
+      "probe_hints": ["a decision they made themselves", "what they would do differently"]
+    },
+    {
+      "id": "q3",
+      "topic": "Teamwork",
+      "text": "Describe a time you disagreed with a teammate. How did you handle it?",
+      "probe_hints": ["what the outcome was", "what they learned about working with others"]
+    },
+    {
+      "id": "q4",
+      "topic": "Prioritization",
+      "text": "How do you decide what to work on first when everything feels urgent?",
+      "probe_hints": ["a real example", "how they communicate tradeoffs"]
+    },
+    {
+      "id": "q5",
+      "topic": "Learning",
+      "text": "What's something you learned recently, in or out of class, and how did you learn it?",
+      "probe_hints": ["how they would teach it to someone else"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "roots": [
+    {
+      "name": "Shared notes",
+      "origin": "local",
+      "path": "notes",
+      "relative_to": "."
+    }
+  ],
+  "embed_model": "nomic-embed-text",
+  "triage_model": "llama3.2:latest",
+  "keep_alive": "30m",
+  "refresh_seconds": 600,
+  "extensions": [".md", ".txt", ".yaml", ".yml"],
+  "max_file_bytes": 500000
+}

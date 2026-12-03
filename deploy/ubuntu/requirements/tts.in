@@ -1,0 +1,20 @@
+# venv-tts on the box ($SF_HOME/venvs/tts): controller/tts_worker.py, the Qwen3-TTS sidecar on 127.0.0.1:38130.
+# Flagged upgrade, off until sfctl doctor passes it (CONTRACT.md sections 2-3). Added 2026-10-13, re-checked 2026-10-14.
+# Its own venv because it needs transformers 5 while the backend stays on transformers<5.
+# Target: CPython 3.11, linux x86_64, manylinux_2_28 or older, cu128 extra index for torch.
+# Pins are what the 2026-10-13 verifiers found; the lock re-checks them when the wheelhouse is built.
+
+torch==2.9.1+cu128
+transformers==5.15.1
+faster-qwen3-tts==0.5.4
+# resampling 24 kHz to 16 kHz once per sentence
+soxr
+numpy
+
+# Same torch build as the backend: when sfsetup installs both venvs from one uv cache on the SSD, uv hardlinks
+# the shared torch and nvidia-* files, so this venv costs far less than its full size (build_usb.py estimate).
+# Uncertain until the lock runs: controller/tts_worker.py does not exist yet (2026-10-14), so its imports
+# cannot be checked; add its server dependency here once it does (stdlib http.server needs nothing).
+# Whether faster-qwen3-tts 0.5.4 also needs torchaudio, soundfile or librosa: the resolver adds them from its
+# own metadata. Whether faster-qwen3-tts ships a wheel at all: if PyPI has only an sdist, the wheels step fails
+# with "no matching distribution" and it needs an SDIST_BUILD entry in build_usb.py (only if it is pure python).

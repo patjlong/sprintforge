@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img" aria-label="Silhouette avatar">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#3b2a52" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#231733" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#140d1d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.8"/></filter>
+    <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d0813"/>
+      <stop offset="100%" stop-color="#07040b"/>
+    </linearGradient>
+  </defs>
+  <!-- See-through around the figure (2026-11-11), so an exam background shows all around it. The soft glow
+       behind the head and shoulders keeps the dark figure readable on a dark room; it fades to nothing. -->
+  <ellipse cx="360" cy="560" rx="330" ry="420" fill="url(#bg)" opacity="0.55" filter="url(#soften)"/>
+  <g fill="url(#figure)" stroke="rgba(203,182,119,0.28)" stroke-width="2" filter="url(#edge)">
+    <circle cx="360" cy="385" r="148"/>
+    <path d="M70 960 C70 752 205 628 360 628 C515 628 650 752 650 960 Z"/>
+  </g>
+</svg>

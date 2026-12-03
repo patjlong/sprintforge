@@ -1,0 +1,67 @@
+# Code owners: GitHub asks these people to review a PR that touches the matching paths.
+#
+# Source: CONTRIBUTING.md section 8 (Owners). Those areas were inferred from commit history and each teammate
+# confirms their own row, so this file is only as current as that table: change both together. Which files
+# belong to an area was inferred here from the file names (for example test_redo.py for "redo").
+# The last matching line wins, so general paths come first and specific files last.
+#
+# CODEOWNERS only requests reviews. Requiring them (and requiring two approvals for the release-pinned files)
+# is a branch protection setting that a repository admin sets in GitHub; a PR cannot set it.
+# See docs/handbook/ci-and-review.md.
+
+# Database (Sam)
+/db/                                         @SamRackn
+
+# Box, deploy and brand (Pat)
+/deploy/                                     @patjlong
+
+# HTTP API tests and CI (Joseph)
+/.github/                                    @josephfenuku52-ctrl
+/controller/test_http_api.py                 @josephfenuku52-ctrl
+# Exam report, index cards, backgrounds and check-in (Joseph)
+/controller/session_report.py                @josephfenuku52-ctrl
+/controller/make_exam_backgrounds.py         @josephfenuku52-ctrl
+/controller/test_index_cards.py              @josephfenuku52-ctrl
+/controller/test_backgrounds.py              @josephfenuku52-ctrl
+
+# The review gate and its allowlists (CI, Joseph, plus Pat). A PR that loosens a check, an allowlist, the
+# poster or this file asks both of them. These lines come after /.github/ so they win for these paths.
+/.github/workflows/                          @josephfenuku52-ctrl @patjlong
+# The base-side poster (workflow_run): it holds the PR write token and the AI review's environment secret.
+/.github/workflows/pr-review-post.yml        @josephfenuku52-ctrl @patjlong
+/.github/review-rules.yml                    @josephfenuku52-ctrl @patjlong
+/.github/CODEOWNERS                          @josephfenuku52-ctrl @patjlong
+/tools/pr_review.py                          @josephfenuku52-ctrl @patjlong
+/tools/data_scan.py                          @josephfenuku52-ctrl @patjlong
+/tools/agent_check.py                        @josephfenuku52-ctrl @patjlong
+/tools/icm_check.py                          @josephfenuku52-ctrl @patjlong
+/tests/test_team_pr_review.py                @josephfenuku52-ctrl @patjlong
+/tests/test_team_data_scan.py                @josephfenuku52-ctrl @patjlong
+# Files that change what the secrets and data scans see (gitleaks settings, diff attributes).
+/.gitleaks.toml                              @josephfenuku52-ctrl @patjlong
+/.gitleaksignore                             @josephfenuku52-ctrl @patjlong
+/.gitattributes                              @josephfenuku52-ctrl @patjlong
+
+# CPU/Lite and consent (Rory)
+/controller/consent.py                       @rorykrajewski
+/controller/cpu_voice.py                     @rorykrajewski
+/controller/test_consent.py                  @rorykrajewski
+
+# Answer flow and voiceTurn (Cac)
+/upstream/web/src/sprintforge/voiceTurn.js       @cachcao
+/upstream/web/src/sprintforge/voiceTurn.test.js  @cachcao
+/controller/test_time_limit.py               @cachcao
+/controller/test_redo.py                     @cachcao
+/controller/test_hands_free.py               @cachcao
+/controller/test_transcript_visibility.py    @cachcao
+
+# Release-pinned files (controller/CONTEXT.md and .github/review-rules.yml): Pat plus one more owner.
+# The second owner for edge, gateway, interview, selftest and sfctl is TO ASSIGN by the team; add their
+# handle on these lines once they agree. store.py and the migrations already have a second owner (database).
+/controller/edge.py                          @patjlong
+/controller/gateway.py                       @patjlong
+/controller/interview.py                     @patjlong
+/controller/selftest.py                      @patjlong
+/controller/sfctl.py                         @patjlong
+/controller/store.py                         @patjlong @SamRackn
+/db/migrations/                              @patjlong @SamRackn

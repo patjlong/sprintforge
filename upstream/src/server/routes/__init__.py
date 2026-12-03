@@ -1,0 +1,22 @@
+"""路由模块"""
+from .webrtc import offer
+from .chat import human, interrupt_talk, is_speaking, clear_history
+from .audio import humanaudio, asr
+from .video import set_audiotype, record, download_record
+from .health import health_check
+from .clip import play_clip
+
+__all__ = [
+    'offer',
+    'human',
+    'interrupt_talk', 
+    'is_speaking',
+    'clear_history',
+    'humanaudio',
+    'asr',
+    'set_audiotype',
+    'record',
+    'download_record',
+    'health_check',
+    'play_clip',
+]

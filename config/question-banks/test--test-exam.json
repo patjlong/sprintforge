@@ -1,0 +1,49 @@
+{
+  "id": "test--test-exam",
+  "title": "test exam",
+  "mode": "oral_exam",
+  "sample": false,
+  "notes": "",
+  "follow_up_policy": "when_vague",
+  "max_follow_ups": 1,
+  "opening": "Hi, thanks for joining. I'll ask you a few questions. Take your time and answer out loud. Your professor does all of the grading.",
+  "closing": "That was the last question. Thank you. Your professor will review this session.",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Test question",
+      "text": "What is your name?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up_mode": "generated",
+      "strong_points": [
+        "Any first and last name"
+      ]
+    },
+    {
+      "id": "pmv7i7fog",
+      "topic": "Use Case",
+      "text": "what are the components of use case diagram?",
+      "probe_hints": [],
+      "hidden": false,
+      "priority": "normal",
+      "follow_up": "What do each of them do?",
+      "follow_up_mode": "written",
+      "follow_up_strong_points": [
+        "Actors are External entities",
+        "Use Cases are Specific actions, services, or tasks the system performs",
+        "System Boundary are A rectangle that defines the scope of the system",
+        "Associations are Solid lines connecting actors to use cases to show direct communication or participation"
+      ],
+      "strong_points": [
+        "Actors:",
+        "Use Cases:",
+        "System Boundary:",
+        "Associations:"
+      ],
+      "origin": "professor"
+    }
+  ],
+  "updated": "2026-10-14T03:13:25+00:00"
+}

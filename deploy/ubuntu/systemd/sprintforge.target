@@ -1,0 +1,7 @@
+# SprintForge: one exam station (Ollama, backend, gateway, edge). sfctl start and stop drive it.
+# It has no [Install] section on purpose, so it can never be enabled at boot. sf-tts (flagged
+# upgrade) is not wanted here; sfctl starts it separately, and PartOf= stops it with this target.
+[Unit]
+Description=SprintForge exam station (sf-ollama, sf-backend, sf-gateway, sf-edge)
+Wants=sf-ollama.service sf-backend.service sf-gateway.service sf-edge.service
+After=sf-ollama.service sf-backend.service sf-gateway.service sf-edge.service

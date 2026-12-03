@@ -1,0 +1,24 @@
+# Reviewed scrub exceptions for the SprintForge box export and stick (deploy/ubuntu/scrub.py), added 2026-10-14.
+#
+# Format: path glob | term | reason [| contains: <exact text the flagged line must hold>]
+# The glob matches the reported path or any trailing part of it (stick-root files are reported as
+# "probe.py", setup files as "setup/sfsetup/<name>", app tar members by their path inside the tar).
+# Prefer a "contains:" scope: it excuses the reviewed line only, so a new hard-coded use of the same
+# term elsewhere in the file still fails the build. Every line needs a reason a reviewer can check.
+# Never add an exception for a name, a laptop path, a key or a token: fix the source instead.
+
+# --- 11434 (the laptop's Ollama port). The box runs its own Ollama on 11535 (contract sections 3 and 5). ---
+# The contract itself documents the laptop default next to the box port; a port number is not private.
+deploy/ubuntu/CONTRACT.md | 11434 | documents the laptop default port 11434 beside the box port 11535 (contract sections 1, 3 and 5)
+# Contract section 5 defaults, used only when config/models.json is missing; on the box models.box.json sets 11535.
+controller/edge.py | 11434 | EdgeConfig default, replaced at startup by governor.models_config (models.json then models.box.json, 11535 on the box) | contains: ollama_url: str = "http://127.0.0.1:11434"
+controller/governor.py | 11434 | MODEL_DEFAULTS, the contract section 5 fallback when models.json is missing; models.box.json overrides it on the box | contains: MODEL_DEFAULTS = {"ollama_url": "http://127.0.0.1:11434"
+# The read-only probe reports whether another team's Ollama already answers on the default port. It never uses it.
+probe.py | 11434 | the probe only detects another Ollama on the default port and reports it; the box install uses 11535
+# Setup refuses to touch 11434: these lines are guards, not uses. The globs are bare file names so they hold
+# both inside the stick image (setup/sfsetup/...) and when scrub.py scans deploy/ubuntu/sfsetup on its own;
+# the "contains:" scope keeps each one to its reviewed line.
+install.py | 11434 | comment stating the installer never talks to another team's Ollama | contains: never talks to another team's 11434
+preload.py | 11434 | docstring: the preloader never contacts port 11434 | contains: Never contacts port 11434
+preload.py | 11434 | the guard that refuses an Ollama URL on port 11434 | contains: if ":11434" in url:
+preload.py | 11434 | the message printed when that guard refuses | contains: refusing to touch port 11434

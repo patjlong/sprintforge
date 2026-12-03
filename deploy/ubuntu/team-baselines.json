@@ -1,0 +1,22 @@
+{
+  "baselines": [
+    {
+      "app_version": "2026.10.19-1",
+      "compatibility": {
+        "files": {
+          "config/models.box.json": "85c41fc1b538f384d7331de87befdea2209d8375666734b2aa96debd2e81fa59",
+          "config/models.json": "72a9eb8243d00fd210f395201e791d2510d69364c70252aac0a1f617a9faf10c",
+          "deploy/ubuntu/download_manifest.json": "8a68acce505505abd94426275bb52f59e6a087ae5f4bd45a77ef835c2521332a",
+          "deploy/ubuntu/requirements/backend.in": "51bbe343d7e76a758ad333681188cc62d4574b640ef2fa5f3f8b1f399e08c2c7",
+          "deploy/ubuntu/requirements/gateway.in": "a27f731431dba9c922f7247144c5acf1cf210a6fc08d37758091dcd43a23a435",
+          "deploy/ubuntu/requirements/tts.in": "3b438f32406a0e45866cfdf4ac333e1907679e06892ba0b48093f6890c9b1db6",
+          "deploy/ubuntu/stick/launcher/sprintforge-setup.c": "9de9c5fb1483bc2efcaf61996e7c39ba7e1afbc8201d2e143ed481d8ec0f19f3"
+        },
+        "fingerprint": "3b8e68f49e295deba8e4f86711904bf0d1d488611486aa72092eb6d6ed4c7c4f"
+      },
+      "manifest_sha256": "f8a8138828fe61ee07972dcf6e40c13171712892bac9b18023fc9a0f92ea1ef1",
+      "note": "Legacy USB payload bridge. Integrity is rechecked before every update. Real-box health acceptance remains pending."
+    }
+  ],
+  "schema": 1
+}
